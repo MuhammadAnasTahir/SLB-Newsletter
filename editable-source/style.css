@@ -1,0 +1,366 @@
+/*
+  SLB Monthly Newsletter — editable reference stylesheet.
+  This file is for DESIGNING/EDITING in a browser + VS Code only.
+  The real email (slb_newsletter_preview.html / slb_newsletter_template.html
+  in the project root) uses the SAME values but written as inline styles,
+  because Outlook and other email clients ignore or strip <link> stylesheets
+  and most modern CSS. See ../SLB_NEWSLETTER_CONTEXT.md for the full explanation.
+*/
+
+:root {
+  --brand-blue: #003399;
+  --brand-green: #15AA43;
+  --brand-navy: #003366;
+  --dark-green-text: #00274D;
+  --skin-highlight: #F5DEB3;
+  --gold-accent: #FFD700;
+  --border-grey: #DDE2EA;
+  --divider-grey: #E0E4EA;
+  --body-text: #333333;
+  --muted-text: #666666;
+  --footer-text: #888888;
+  --footer-bg: #F9FAFB;
+  --page-bg: #F5F6F8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--page-bg);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.email-outer {
+  padding: 28px 0 36px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.email-card {
+  width: 580px;
+  max-width: 580px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-grey);
+}
+
+/* Logo bar */
+.logo-bar {
+  padding: 22px 24px 18px 24px;
+  text-align: center;
+}
+
+.logo-bar img {
+  display: block;
+  margin: 0 auto;
+  width: 300px;
+  max-width: 300px;
+  height: auto;
+}
+
+/* Brand rule — 50% blue / 50% green */
+.brand-rule {
+  display: flex;
+  height: 3px;
+  margin: 0 24px;
+}
+
+.brand-rule span {
+  flex: 1 1 50%;
+}
+
+.brand-rule .blue {
+  background-color: var(--brand-blue);
+}
+
+.brand-rule .green {
+  background-color: var(--brand-green);
+}
+
+/* Title block */
+.title-block {
+  padding: 26px 24px 20px 24px;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--brand-blue);
+  line-height: 1.2;
+}
+
+.title-block .month {
+  font-size: 14px;
+  color: var(--muted-text);
+  padding-top: 6px;
+}
+
+.title-block .intro {
+  border-top: 1px solid var(--divider-grey);
+  margin-top: 16px;
+  padding-top: 16px;
+  font-size: 13px;
+  color: var(--body-text);
+  line-height: 1.65;
+}
+
+/* Board meeting highlight tile */
+.meeting-tile-wrap {
+  padding: 0 24px 20px 24px;
+}
+
+.meeting-tile-border {
+  background-color: var(--gold-accent);
+  padding: 5px;
+}
+
+.meeting-tile {
+  background-color: var(--brand-green);
+  padding: 16px 18px;
+}
+
+.meeting-tile .meeting-heading {
+  display: inline;
+  font-size: 18px;
+  font-weight: bold;
+  color: #000000;
+  background-color: var(--skin-highlight);
+  padding: 3px 8px;
+  line-height: 1.4;
+}
+
+.meeting-tile .meeting-row {
+  font-size: 13px;
+  color: var(--dark-green-text);
+  padding-top: 14px;
+}
+
+.meeting-tile .meeting-row.location {
+  padding-top: 6px;
+  padding-bottom: 12px;
+}
+
+.meeting-tile .meeting-cta {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--dark-green-text);
+}
+
+/* Projects + surveys */
+.cards-section {
+  padding: 0 24px 20px 24px;
+}
+
+.section-heading {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--brand-blue);
+  margin: 0 0 8px 0;
+}
+
+.section-heading.surveys {
+  margin-top: 8px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 14px 16px;
+}
+
+.card.blue {
+  background-color: var(--brand-blue);
+}
+
+.card.green {
+  background-color: var(--brand-green);
+}
+
+.card-body {
+  flex: 1 1 auto;
+}
+
+.card.blue .card-title {
+  color: #FFFFFF;
+}
+
+.card.green .card-title {
+  color: var(--dark-green-text);
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.card.blue .card-desc {
+  color: #EAF0FF;
+}
+
+.card.green .card-desc {
+  color: var(--dark-green-text);
+}
+
+.card-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  padding-top: 4px;
+}
+
+.card.blue .card-leader {
+  color: #EAF0FF;
+}
+
+.card.green .card-leader {
+  color: var(--dark-green-text);
+}
+
+.card-leader {
+  font-size: 12px;
+  font-style: italic;
+  padding-top: 6px;
+}
+
+/* Survey QR box (right side of survey cards only) */
+.card-qr {
+  flex: 0 0 auto;
+  width: 76px;
+  height: 76px;
+  background-color: #FFFFFF;
+  margin-left: 14px;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-qr img {
+  display: block;
+  width: 66px;
+  height: 66px;
+}
+
+/* Co-Chair Office Hours */
+.office-hours-wrap {
+  padding: 0 24px 20px 24px;
+}
+
+.office-hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border-grey);
+}
+
+.office-hours-table caption {
+  text-align: left;
+  padding: 12px 14px 8px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--brand-blue);
+}
+
+.office-hours-table th {
+  background-color: var(--brand-blue);
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-align: left;
+}
+
+.office-hours-table td {
+  padding: 9px 10px;
+  font-size: 13px;
+  color: var(--body-text);
+  border-bottom: 1px solid #EEEEEE;
+}
+
+.office-hours-table tr:last-child td {
+  border-bottom: none;
+}
+
+.office-hours-table td.member {
+  color: #000000;
+  font-weight: bold;
+}
+
+/* CTA buttons */
+.buttons-wrap {
+  padding: 0 24px 28px 24px;
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  flex: 1 1 50%;
+  display: block;
+  padding: 15px 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-decoration: none;
+  border-radius: 3px;
+}
+
+.btn.blue {
+  background-color: var(--brand-blue);
+}
+
+.btn.green {
+  background-color: var(--brand-green);
+}
+
+/* Feedback QR code */
+.feedback-qr-wrap {
+  padding: 0 24px 28px 24px;
+}
+
+.feedback-qr-box {
+  border: 1px solid var(--border-grey);
+  padding: 16px 18px;
+  text-align: center;
+}
+
+.feedback-qr-box img {
+  display: block;
+  margin: 0 auto;
+  width: 140px;
+  height: 140px;
+}
+
+.feedback-qr-box .caption {
+  font-size: 12px;
+  color: var(--muted-text);
+  padding-top: 10px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 14px 24px 20px 24px;
+  border-top: 1px solid var(--divider-grey);
+  background-color: var(--footer-bg);
+}
+
+.footer p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--footer-text);
+  line-height: 1.6;
+}
+
+@media (max-width: 620px) {
+  .email-card {
+    width: 100%;
+  }
+
+  .buttons-wrap {
+    flex-direction: column;
+  }
+}

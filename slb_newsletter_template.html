@@ -1,0 +1,185 @@
+<!--
+  DKU Student Leaders Board – Monthly Newsletter TEMPLATE
+  Outlook-safe: table layout, inline styles only, clean white background.
+  {{TOKENS}} are replaced by the monthly fill script. Do not open this file directly to review —
+  open the generated output (or slb_newsletter_preview.html for a sample-content preview) instead.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLB Monthly Update</title></head>
+<body style="margin:0;padding:0;background-color:#F5F6F8;">
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+  style="border-collapse:collapse;background-color:#F5F6F8;">
+<tr><td align="center" style="padding:28px 0 36px 0;">
+
+  <table role="presentation" width="580" cellpadding="0" cellspacing="0"
+    style="border-collapse:collapse;width:580px;max-width:580px;background-color:#FFFFFF;
+           border:1px solid #DDE2EA;">
+
+    <!-- LOGO BAR -->
+    <tr><td align="center" style="padding:22px 24px 18px 24px;background-color:#FFFFFF;">
+      <img src="{{LOGO_URL}}" alt="Student Leaders Board"
+        style="display:block;border:0;width:300px;max-width:300px;height:auto;" />
+    </td></tr>
+
+    <!-- BRAND RULE -->
+    <tr><td style="padding:0 24px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+        <tr>
+          <td width="50%" style="height:3px;background-color:#003399;font-size:1px;">&nbsp;</td>
+          <td width="50%" style="height:3px;background-color:#15AA43;font-size:1px;">&nbsp;</td>
+        </tr>
+      </table>
+    </td></tr>
+
+    <!-- TITLE BLOCK -->
+    <tr><td style="padding:26px 24px 20px 24px;background-color:#FFFFFF;">
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:bold;color:#003399;line-height:1.2;">
+        Student Leaders Board Monthly Updates
+      </div>
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#666666;padding-top:6px;">{{MONTH}}</div>
+      <div style="border-top:1px solid #E0E4EA;margin-top:16px;padding-top:16px;
+                  font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#333333;line-height:1.65;">
+        {{INTRO}}
+      </div>
+    </td></tr>
+
+    <!-- BOARD MEETING HIGHLIGHT TILE -->
+    <tr><td style="padding:0 24px 20px 24px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+        style="border-collapse:collapse;background-color:#FFD700;">
+        <tr><td style="padding:5px;">
+          <!-- inner green block -->
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+            style="border-collapse:collapse;background-color:#15AA43;">
+            <tr><td style="padding:16px 18px 16px 18px;">
+
+              <!-- HEADING with skin highlight, large bold, no emoji -->
+              <div style="display:inline;font-family:Arial,Helvetica,sans-serif;font-size:18px;
+                          font-weight:bold;color:#000000;background-color:#F5DEB3;
+                          padding:3px 8px;line-height:1.4;">
+                Next Public Board Meeting
+              </div>
+
+              <!-- time row (date + time together) -->
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#00274D;
+                          padding-top:14px;">
+                &#128336; &nbsp;{{MEETING_DATE}} &nbsp;|&nbsp; {{MEETING_TIME}}
+              </div>
+
+              <!-- location row -->
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#00274D;
+                          padding-top:6px;padding-bottom:12px;">
+                &#128205; &nbsp;{{MEETING_LOCATION}}
+              </div>
+
+              <!-- CTA nudge -->
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-style:italic;
+                          color:#00274D;">
+                All students are welcome. Come see the board in action.
+              </div>
+
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </td></tr>
+
+    <!-- PROJECTS + SURVEYS FULL WIDTH STACKED -->
+    <tr><td style="padding:0 24px 20px 24px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+
+        <tr><td style="padding:0 0 8px 0;">
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#003399;">Ongoing Projects</div>
+        </td></tr>
+
+        {{PROJECT_CARDS}}
+
+        <tr><td style="padding:8px 0 8px 0;">
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#003399;">Current SLB Surveys</div>
+        </td></tr>
+
+        {{SURVEY_CARDS}}
+
+      </table>
+    </td></tr>
+
+    <!-- CO-CHAIRS OFFICE HOURS -->
+    <tr><td style="padding:0 24px 20px 24px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+        style="border-collapse:collapse;border:1px solid #DDE2EA;">
+        <tr><td colspan="3" style="padding:12px 14px 8px 14px;">
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#003399;">Co-Chair Office Hours</div>
+        </td></tr>
+        <tr>
+          <td style="background-color:#003399;padding:7px 10px;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;color:#ffffff;">Member</td>
+          <td style="background-color:#003399;padding:7px 10px;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;color:#ffffff;">Hours</td>
+          <td style="background-color:#003399;padding:7px 10px;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;color:#ffffff;">Where</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 10px;border-bottom:1px solid #EEE;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#000000;font-weight:bold;">Ivana</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #EEE;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#333333;">{{IVANA_HOURS}}</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #EEE;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#333333;">SLB Office (CCTE 3023)</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 10px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#000000;font-weight:bold;">Sean</td>
+          <td style="padding:9px 10px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#333333;">{{SEAN_HOURS}}</td>
+          <td style="padding:9px 10px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#333333;">SLB Office (CCTE 3023)</td>
+        </tr>
+      </table>
+    </td></tr>
+
+    <!-- TWO BUTTONS -->
+    <tr><td style="padding:0 24px 28px 24px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+        <tr>
+          <td width="50%" style="padding-right:6px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+              <tr><td align="center" bgcolor="#003399" style="border-radius:3px;">
+                <a href="{{OFFICE_HOURS_URL}}" style="display:block;padding:15px 10px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;color:#ffffff;text-decoration:none;">Office Hours Schedule</a>
+              </td></tr>
+            </table>
+          </td>
+          <td width="50%" style="padding-left:6px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+              <tr><td align="center" bgcolor="#15AA43" style="border-radius:3px;">
+                <a href="{{FEEDBACK_URL}}" style="display:block;padding:15px 10px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;color:#ffffff;text-decoration:none;">SLB Feedback Platform</a>
+              </td></tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+
+    <!-- FEEDBACK QR CODE -->
+    <tr><td align="center" style="padding:0 24px 28px 24px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+        style="border-collapse:collapse;border:1px solid #DDE2EA;">
+        <tr>
+          <td align="center" style="padding:16px 18px;">
+            <img src="{{FEEDBACK_QR_URL}}"
+              width="140" height="140" alt="QR code to the SLB Feedback Platform"
+              style="display:block;border:0;width:140px;height:140px;max-width:140px;" />
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#666666;padding-top:10px;">
+              Scan to open the SLB Feedback Platform
+            </div>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+
+    <!-- FOOTER -->
+    <tr><td align="center" style="padding:14px 24px 20px 24px;border-top:1px solid #E0E4EA;background-color:#F9FAFB;">
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#888888;line-height:1.6;">
+        Duke Kunshan University Student Leaders Board &nbsp;|&nbsp; dku-slb@dukekunshan.edu.cn
+      </div>
+    </td></tr>
+
+  </table>
+
+</td></tr>
+</table>
+
+</body></html>

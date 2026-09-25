@@ -1,0 +1,157 @@
+<!--
+  SLB Monthly Newsletter — EDITABLE SOURCE (open in VS Code, preview with Live Server).
+  This is a normal HTML + CSS page for designing and reviewing the layout.
+  It is NOT what gets emailed — email clients (Outlook especially) require
+  inline styles, so this design gets translated into the inline-style files
+  in the project root (slb_newsletter_preview.html / slb_newsletter_template.html)
+  before every send. See ../SLB_NEWSLETTER_CONTEXT.md for the full pipeline.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SLB Monthly Update — editable source</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="email-outer">
+    <div class="email-card">
+
+      <!-- Logo bar -->
+      <div class="logo-bar">
+        <img src="../assets/slb_logo.png" alt="Student Leaders Board" />
+      </div>
+
+      <!-- Brand rule: 50% blue / 50% green -->
+      <div class="brand-rule">
+        <span class="blue"></span>
+        <span class="green"></span>
+      </div>
+
+      <!-- Title block -->
+      <div class="title-block">
+        <h1>Student Leaders Board Monthly Updates</h1>
+        <div class="month">March 2026</div>
+        <div class="intro">
+          Welcome to the first Student Leaders Board monthly update. Here is what the board has
+          been working on this month, where to find your co-chairs, and what is coming up next.
+        </div>
+      </div>
+
+      <!-- Board meeting highlight tile -->
+      <div class="meeting-tile-wrap">
+        <div class="meeting-tile-border">
+          <div class="meeting-tile">
+            <div class="meeting-heading">Next Public Board Meeting</div>
+            <div class="meeting-row">&#128336; &nbsp;Monday, April 6, 2026 &nbsp;|&nbsp; 7:30 – 8:30 PM</div>
+            <div class="meeting-row location">&#128205; &nbsp;LIB 2001, Duke Kunshan University</div>
+            <div class="meeting-cta">All students are welcome. Come see the board in action.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ongoing Projects + Current SLB Surveys -->
+      <div class="cards-section">
+        <div class="section-heading">Ongoing Projects</div>
+
+        <div class="card blue">
+          <div class="card-body">
+            <div class="card-title">Dining Hall Feedback Loop</div>
+            <div class="card-desc">Standing channel with catering to act on meal-quality complaints within two weeks.</div>
+            <div class="card-leader">Project Leader: Ivana</div>
+          </div>
+        </div>
+
+        <div class="card green">
+          <div class="card-body">
+            <div class="card-title">Study Space Extension</div>
+            <div class="card-desc">Negotiating extended library and IB access during exam season.</div>
+            <div class="card-leader">Project Leader: Sean</div>
+          </div>
+        </div>
+
+        <div class="card blue">
+          <div class="card-body">
+            <div class="card-title">Club Funding Review</div>
+            <div class="card-desc">Rebuilding the funding request process to make timelines and criteria clear.</div>
+            <div class="card-leader">Project Leader: Ivana</div>
+          </div>
+        </div>
+
+        <div class="section-heading surveys">Current SLB Surveys</div>
+
+        <div class="card green">
+          <div class="card-body">
+            <div class="card-title">Transport Survey</div>
+            <div class="card-desc">Campus-wide survey on shuttle timing to Kunshan and Shanghai.</div>
+            <div class="card-leader">Project Leader: Sean</div>
+          </div>
+          <div class="card-qr">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=66x66&color=00274D&data=https%3A%2F%2Fforms.office.com%2Fr%2Fslb-transport-survey" alt="QR code to the Transport Survey form" />
+          </div>
+        </div>
+
+        <div class="card blue">
+          <div class="card-body">
+            <div class="card-title">Mental Health Forum</div>
+            <div class="card-desc">Open forum with counseling services on support access.</div>
+            <div class="card-leader">Project Leader: Ivana</div>
+          </div>
+          <div class="card-qr">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=66x66&color=003399&data=https%3A%2F%2Fforms.office.com%2Fr%2Fslb-mental-health-forum" alt="QR code to the Mental Health Forum sign-up" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Co-Chair Office Hours -->
+      <div class="office-hours-wrap">
+        <table class="office-hours-table">
+          <caption>Co-Chair Office Hours</caption>
+          <thead>
+            <tr>
+              <th>Member</th>
+              <th>Hours</th>
+              <th>Where</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="member">Ivana</td>
+              <td>Mon 2:00–4:00 PM</td>
+              <td>SLB Office (CCTE 3023)</td>
+            </tr>
+            <tr>
+              <td class="member">Sean</td>
+              <td>Wed 3:00–5:00 PM</td>
+              <td>SLB Office (CCTE 3023)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- CTA buttons -->
+      <div class="buttons-wrap">
+        <a href="#" class="btn blue">Office Hours Schedule</a>
+        <a href="#" class="btn green">SLB Feedback Platform</a>
+      </div>
+
+      <!-- Feedback QR code -->
+      <div class="feedback-qr-wrap">
+        <div class="feedback-qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&color=003399&data=https%3A%2F%2Fcampus-life.dukekunshan.edu.cn%2Fstudent-leader-board%2Fhome%2F" alt="QR code to the SLB Feedback Platform" />
+          <div class="caption">Scan to open the SLB Feedback Platform</div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <p>Duke Kunshan University Student Leaders Board &nbsp;|&nbsp; dku-slb@dukekunshan.edu.cn</p>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
