@@ -104,8 +104,8 @@ Both Mailchimp and Brevo accept raw HTML upload, which is the correct workflow. 
 | `{{MEETING_DATE}}` | Next board meeting date, e.g. "Monday, April 6, 2026" |
 | `{{MEETING_TIME}}` | Next board meeting time, e.g. "7:30 – 8:30 PM" |
 | `{{MEETING_LOCATION}}` | Next board meeting location, e.g. "LIB 2001, Duke Kunshan University" |
-| `{{IVANA_HOURS}}` | Ivana's office hours string, e.g. "Mon 2:00–4:00 PM" |
-| `{{SEAN_HOURS}}` | Sean's office hours string |
+| `{{IVANA_HOURS}}` | Ivana's office hours string, e.g. "Monday 12:00–1:00 PM" |
+| `{{SEAN_HOURS}}` | Sean's office hours string, e.g. "Thursday 2:00–3:00 PM". Write day names in full, not "Mon"/"Wed" |
 | `{{OFFICE_HOURS_URL}}` | Office hours schedule page — currently `https://campus-life.dukekunshan.edu.cn/student-leader-board/home/#meet` |
 | `{{FEEDBACK_URL}}` | SLB Feedback Platform (Qualtrics) — currently `https://duke.qualtrics.com/jfe/form/SV_5BWorkYw7z1VheC` |
 | `{{FEEDBACK_QR_URL}}` | Hosted URL of `assets/qr/feedback-qr.png`. Upload it to Mailchimp and paste the URL here |
@@ -204,7 +204,7 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
              font-family:Arial,Helvetica,sans-serif;font-size:13px;
              color:#000000;font-weight:bold;">Ivana</td>
   <td style="padding:9px 10px;border-bottom:1px solid #EEE;
-             font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#333333;">Mon 2:00–4:00 PM</td>
+             font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#333333;">Monday 12:00–1:00 PM</td>
   <td style="padding:9px 10px;border-bottom:1px solid #EEE;
              font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#333333;">SLB Office (CCTE 3023)</td>
 </tr>
@@ -251,9 +251,7 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 
 ## What is still open / next steps
 
-1. Confirm which send platform the Officer of Student Experience uses for Campus Engagement weekly emails
-2. Get hosted URLs for the SLB logo so `{{LOGO_URL}}` can be filled permanently
-3. Confirm Ivana's and Sean's actual office hour times to replace `{{IVANA_HOURS}}` and `{{SEAN_HOURS}}`
-4. Draft the Microsoft Form field list (locks the data columns before writing the fill script)
-5. Write the Python fill script that reads the form export and produces the finished HTML
-6. Confirm whether DKU Microsoft 365 includes Power Automate (optional, for later automation)
+1. Get hosted URLs (e.g. Mailchimp Content Studio) for the logo, project photos, QR codes and meeting icons so the `{{..._URL}}` tokens can be filled
+2. Draft the Microsoft Form field list (locks the data columns before writing the fill script)
+3. Write the Python fill script that reads the form export and produces the finished HTML
+4. Confirm whether DKU Microsoft 365 includes Power Automate (optional, for later automation)
