@@ -224,6 +224,15 @@ body {
   padding-top: 22px;
 }
 
+/* Cards without a photo are plain full-width text with even padding */
+.card.no-photo {
+  padding: 18px;
+}
+
+.card.no-photo .card-body {
+  padding: 0;
+}
+
 /* Project photo (completed + ongoing cards). Source images are 540x420, shown at half size.
    The photo sets the tile height (210px + 12px gap top/right/bottom), so descriptions must stay short
    enough (~140 characters) that the text never grows taller than the photo. */

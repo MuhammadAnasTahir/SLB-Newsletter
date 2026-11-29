@@ -147,6 +147,24 @@ Photos: crop and export at 540×420 (2× the display size, so they stay sharp on
 
 For odd-index cards, change only `background-color` to `#15AA43`.
 
+### Project card without a photo
+Photos are optional. When a project has none, use a single full-width text cell with even 18px padding. Text-only cards are not limited to ~140 characters, but keep descriptions to one or two sentences so the newsletter stays scannable. Use "Project Leaders:" (plural) and comma-separate names when there is more than one leader.
+
+```html
+<tr>
+  <td style="padding:0 0 10px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+      style="border-collapse:collapse;background-color:#15AA43;">
+      <tr>
+        <td valign="middle" style="padding:18px;">
+          <!-- same four lines as the photo card: title, description, Timeline, Project Leader(s) -->
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+```
+
 ### Survey card (same as project card, plus a QR code on the right)
 Cards under "Current SLB Surveys" use the same left-hand content block (title, description, "Project Leader: Name"), but add a second `<td>` on the right holding a QR code in a white box, linking to that survey's form. Build the QR image URL as `https://api.qrserver.com/v1/create-qr-code/?size=76x76&color=<hex-without-#>&data=<URL-encoded survey form link>` — use `00274D` as the QR color on green cards and `003399` on blue cards so it reads clearly against the white box.
 
