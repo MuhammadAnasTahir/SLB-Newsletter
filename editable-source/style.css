@@ -41,8 +41,8 @@ body {
 }
 
 .email-card {
-  width: 580px;
-  max-width: 580px;
+  width: 600px;
+  max-width: 600px;
   background-color: #FFFFFF;
   border: 1px solid var(--border-grey);
 }
@@ -134,7 +134,25 @@ body {
 }
 
 .meeting-tile .meeting-row.location {
-  padding-top: 6px;
+  padding-top: 8px;
+}
+
+.meeting-tile .meeting-row {
+  display: flex;
+  align-items: center;
+}
+
+/* White clock/pin icons replace emojis, which render differently in every email client */
+.meeting-tile .meeting-row img {
+  width: 16px;
+  height: 16px;
+  margin-right: 9px;
+}
+
+.meeting-tile .meeting-note {
+  font-size: 13px;
+  color: #FFFFFF;
+  padding-top: 12px;
 }
 
 /* Projects + surveys — white text on both blue and green cards */
@@ -143,14 +161,17 @@ body {
 }
 
 .section-heading {
-  font-size: 14px;
+  font-size: 19px;
   font-weight: bold;
   color: var(--brand-blue);
-  margin: 0 0 8px 0;
+  line-height: 1.2;
+  border-left: 5px solid var(--brand-green);
+  padding: 2px 0 2px 10px;
+  margin: 4px 0 12px 0;
 }
 
 .section-heading.later {
-  margin-top: 8px;
+  margin-top: 24px;
 }
 
 .card {
@@ -179,6 +200,7 @@ body {
   font-size: 15px;
   font-weight: bold;
   line-height: 1.3;
+  text-decoration: underline;
 }
 
 .card-desc {
@@ -187,27 +209,29 @@ body {
   padding-top: 6px;
 }
 
+/* Timeline and Project Leader share one format; the 22px gap above acts as a blank line after the description */
 .card-timeline {
-  font-size: 12px;
-  padding-top: 10px;
+  font-size: 13px;
+  padding-top: 22px;
 }
 
 .card-leader {
-  font-size: 12px;
-  font-style: italic;
-  padding-top: 3px;
+  font-size: 13px;
+  padding-top: 4px;
 }
 
 .card-desc + .card-leader {
-  padding-top: 10px;
+  padding-top: 22px;
 }
 
-/* Project photo (completed + ongoing cards). Source images are 440x330 (4:3), shown at half size. */
+/* Project photo (completed + ongoing cards). Source images are 540x420, shown at half size.
+   The photo sets the tile height (210px + 12px gap top/right/bottom), so descriptions must stay short
+   enough (~140 characters) that the text never grows taller than the photo. */
 .card-photo {
   flex: 0 0 auto;
   display: block;
-  width: 220px;
-  height: 165px;
+  width: 270px;
+  height: 210px;
   object-fit: cover;
 }
 
@@ -326,8 +350,8 @@ body {
 
 .footer p {
   margin: 0;
-  font-size: 11px;
-  color: var(--footer-text);
+  font-size: 13px;
+  color: #555555;
   line-height: 1.6;
 }
 

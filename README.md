@@ -10,8 +10,9 @@ Bi-weekly HTML email newsletter for the Duke Kunshan University Student Leaders 
 | `slb_newsletter_preview.html` | The production design with sample content, all CSS **inlined** into `style="..."` on every element. This is what a browser or email client actually renders. | Generated from `editable-source/` (see below) |
 | `slb_newsletter_template.html` | Same as the preview, but with `{{TOKENS}}` in place of monthly content, for the fill script to populate | Generated from `editable-source/` (see below) |
 | `assets/slb_logo.png` | The SLB logo, extracted as a real PNG (previously only existed embedded as base64 inside the preview HTML) | — |
-| `assets/qr/feedback-qr.png` | Official QR code for the SLB Feedback Platform (Qualtrics) | — |
-| `assets/photos/` | Project photos, cropped to 4:3 at 440×330 and compressed (~20–40 KB each) | Any image editor |
+| `assets/qr/` | Branded QR codes for the feedback platform and office hours page | Regenerate with `tools/make_branded_qr.py` |
+| `tools/make_branded_qr.py` | Makes an SLB-branded QR (SLB blue, logo in the middle) for any link and checks that it scans | `python tools/make_branded_qr.py "<link>" assets/qr/<name>.png` |
+| `assets/photos/` | Project photos, cropped to 540×420 and compressed (~25–50 KB each) | Any image editor |
 
 ## Why two versions exist
 

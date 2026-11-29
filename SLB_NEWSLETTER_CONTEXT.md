@@ -84,10 +84,10 @@ Both Mailchimp and Brevo accept raw HTML upload, which is the correct workflow. 
 1. **Logo bar** — SLB logo centered, white background
 2. **Brand rule** — thin two-tone line, 50% blue / 50% green
 3. **Title block** — "Student Leaders Board Bi-Weekly Newsletter" and an intro paragraph (no date line — the newsletter is bi-weekly, not monthly)
-4. **Board meeting highlight tile** — green background with white text, 4-sided gold border, skin-highlighted heading, clock emoji + date/time row, pin emoji + location row
-5. **Completed Projects → Ongoing Projects → Current SLB Surveys** — three sections, stacked full-width, alternating blue/green cards with white text on both colors (the alternation runs continuously down the whole stack, not restarting per section). No status/month label box. Every card has a "Project Leader: Name" line. Project cards (completed and ongoing) also have a "Timeline:" line and a large 220×165 photo on the right; survey cards have a QR code on the right instead.
+4. **Board meeting highlight tile** — green background with white text, 4-sided gold border, skin-highlighted heading, white clock icon + date/time row, white pin icon + location row
+5. **Completed Projects → Ongoing Projects → Current SLB Surveys** — three sections, stacked full-width, alternating blue/green cards with white text on both colors (the alternation runs continuously down the whole stack, not restarting per section). No status/month label box. Every card has a "Project Leader: Name" line. Project cards (completed and ongoing) also have a "Timeline:" line and a large 270×210 photo on the right; survey cards have a QR code on the right instead.
 6. **Co-Chair Office Hours** — table with blue header row (Member / Hours / Where — no Role column, since the section heading already says "Co-Chair"), two rows for Ivana and Sean, location is "SLB Office (CCTE 3023)"
-7. **Two QR panels, side by side** — left: "SLB Feedback Platform" (green top border), right: "Office Hours Schedule" (blue top border). Each has a 140px QR code and the line "Scan the QR code or **click here** to access …", where "click here" links to the same page. These replaced the two big CTA buttons (removed 2026-11-29 because they looked heavy).
+7. **Two QR panels, side by side** — left: "SLB Feedback Platform" (green top border), right: "Office Hours Schedule" (blue top border). Each has a 140px branded QR code (SLB blue, SLB logo in the centre — made with `tools/make_branded_qr.py`) and the line "Scan the QR code or **click here** to access …", where "click here" links to the same page. These replaced the two big CTA buttons (removed 2026-11-29 because they looked heavy).
 8. **Footer** — light grey background, SLB name and email address
 
 ---
@@ -108,8 +108,10 @@ Both Mailchimp and Brevo accept raw HTML upload, which is the correct workflow. 
 | `{{SEAN_HOURS}}` | Sean's office hours string |
 | `{{OFFICE_HOURS_URL}}` | Office hours schedule page — currently `https://campus-life.dukekunshan.edu.cn/student-leader-board/home/#meet` |
 | `{{FEEDBACK_URL}}` | SLB Feedback Platform (Qualtrics) — currently `https://duke.qualtrics.com/jfe/form/SV_5BWorkYw7z1VheC` |
-| `{{FEEDBACK_QR_URL}}` | Hosted URL of `assets/qr/feedback-qr.png` (the official QR for the feedback form). Upload it to Mailchimp and paste the URL here |
-| `{{OFFICE_HOURS_QR_URL}}` | QR image for the office hours page — `https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=0&data=` + URL-encoded `{{OFFICE_HOURS_URL}}` |
+| `{{FEEDBACK_QR_URL}}` | Hosted URL of `assets/qr/feedback-qr.png`. Upload it to Mailchimp and paste the URL here |
+| `{{OFFICE_HOURS_QR_URL}}` | Hosted URL of `assets/qr/office-hours-qr.png`. Upload it to Mailchimp and paste the URL here |
+| `{{CLOCK_ICON_URL}}` / `{{PIN_ICON_URL}}` | Hosted URLs of `assets/icons/clock.png` and `assets/icons/pin.png` (white icons for the meeting tile; emojis were dropped because they render inconsistently across email apps) |
+| `{{MEETING_NOTE}}` | Optional line under the meeting details (plain, not italic), e.g. `<b>Note:</b> Last Public Board Meeting of the Current Cohort and of 2026.` Leave empty if not needed |
 
 ---
 
@@ -119,7 +121,7 @@ Both Mailchimp and Brevo accept raw HTML upload, which is the correct workflow. 
 Cards are full-width and stack vertically. No status/month label box. White text on both colors. The blue/green alternation runs continuously across Completed → Ongoing → Surveys — the index does not reset per section.
 Even index (0, 2, 4…) = blue background (`#003399`). Odd index (1, 3, 5…) = green background (`#15AA43`).
 
-Photos: crop to 4:3 and export at 440×330 (2× the display size, so they stay sharp on phones), JPEG ~80% quality. Keep them under ~50 KB each. Name them `assets/photos/<project-slug>.jpg`. For the actual send, upload them to Mailchimp and use the hosted URL as `src`.
+Photos: crop and export at 540×420 (2× the display size, so they stay sharp on phones), JPEG ~80% quality. Keep them under ~50 KB each. Name them `assets/photos/<project-slug>.jpg`. For the actual send, upload them to Mailchimp and use the hosted URL as `src`.
 
 ```html
 <tr>
@@ -127,15 +129,15 @@ Photos: crop to 4:3 and export at 440×330 (2× the display size, so they stay s
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
       style="border-collapse:collapse;background-color:#003399;">
       <tr>
-        <td valign="middle" style="padding:18px;">
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;line-height:1.3;">Project Title</div>
+        <td width="236" valign="middle" style="width:236px;padding:18px 16px 18px 18px;">
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;line-height:1.3;text-decoration:underline;">Project Title</div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;line-height:1.55;padding-top:6px;">One- or two-sentence description.</div>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#FFFFFF;padding-top:10px;"><b>Timeline:</b> April 2026</div>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#FFFFFF;font-style:italic;padding-top:3px;">Project Leader: Name</div>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;padding-top:22px;"><b>Timeline:</b> April 2026</div>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;padding-top:4px;"><b>Project Leader:</b> Name</div>
         </td>
-        <td width="220" valign="middle" style="width:220px;padding:12px 12px 12px 0;">
-          <img src="{{PHOTO_URL}}" width="220" height="165" alt="Short description of the photo"
-            style="display:block;border:0;width:220px;height:165px;" />
+        <td width="270" valign="middle" style="width:270px;padding:12px 12px 12px 0;">
+          <img src="{{PHOTO_URL}}" width="270" height="210" alt="Short description of the photo"
+            style="display:block;border:0;width:270px;height:210px;" />
         </td>
       </tr>
     </table>
@@ -156,11 +158,11 @@ Cards under "Current SLB Surveys" use the same left-hand content block (title, d
       <tr>
         <td valign="middle" style="padding:18px;">
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;
-                      font-weight:bold;color:#FFFFFF;">Survey Title</div>
+                      font-weight:bold;color:#FFFFFF;text-decoration:underline;">Survey Title</div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;
                       color:#FFFFFF;line-height:1.55;padding-top:6px;">One-line description.</div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;
-                      color:#FFFFFF;font-style:italic;padding-top:10px;">Project Leader: Name</div>
+                      color:#FFFFFF;padding-top:22px;"><b>Project Leader:</b> Name</div>
         </td>
         <td width="96" valign="middle" align="center" style="width:96px;padding:12px 14px 12px 0;">
           <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background-color:#FFFFFF;">
@@ -199,7 +201,7 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 - **No `<form>` tags inside the HTML.** Buttons are `<a>` tags styled as buttons, not form elements.
 - **No custom fonts.** Arial only. Overpass and Interstate cannot be loaded in email clients.
 - **VML markup** is used for background images in Outlook (the `<!--[if gte mso 9]>` blocks). Do not remove these.
-- **All widths in px**, not percentages, inside the content column. The content column is 580px wide.
+- **All widths in px**, not percentages, inside the content column. The content column is 600px wide.
 - **No `border-radius`** on table cells. It is used only on `<td>` elements acting as button containers, where Outlook ignores it gracefully.
 
 ---
@@ -209,6 +211,10 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 - Newsletter is bi-weekly; no month/date line under the title (changed 2026-11-29)
 - No "All students are welcome" line on the meeting tile (removed 2026-11-29)
 - White text on all green backgrounds, matching the blue cards (changed 2026-11-29). Note: white on `#15AA43` is lower contrast than white on blue, so text on green cards is kept at 13px+ body / 15px titles
+- Section headings (Completed / Ongoing / Surveys) are 19px with a green accent bar and 24px space above, so they don't get lost between the large tiles (changed 2026-11-29)
+- The two bottom QR codes are SLB-branded and generated by `tools/make_branded_qr.py`, which uses the highest error correction and checks that the result still scans. If a link changes, re-run the script rather than editing the image by hand
+- Tile titles are underlined; "Timeline:" and "Project Leader:" share one format (13px, bold label, plain value, not italic) with a blank-line gap (22px) after the description (changed 2026-11-29)
+- Project photos are 270×210 with an identical 12px gap above, right of and below every photo; the photo sets the tile height. To keep that gap consistent, each description must be about 140 characters or less (one or two short sentences) so the text never grows taller than the photo (changed 2026-11-29)
 - Clean white background — the tower watermark was tried and removed because it hurt readability
 - Logo centered at the top
 - Projects and surveys stack as full-width alternating blue/green cards, not side-by-side columns (changed 2026-09-25 — two narrow columns felt cramped)

@@ -14,8 +14,8 @@
   style="border-collapse:collapse;background-color:#F5F6F8;">
 <tr><td align="center" style="padding:28px 0 36px 0;">
 
-  <table role="presentation" width="580" cellpadding="0" cellspacing="0"
-    style="border-collapse:collapse;width:580px;max-width:580px;background-color:#FFFFFF;
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0"
+    style="border-collapse:collapse;width:600px;max-width:600px;background-color:#FFFFFF;
            border:1px solid #DDE2EA;">
 
     <!-- LOGO BAR -->
@@ -61,14 +61,22 @@
                 Next Public Board Meeting
               </div>
 
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;
-                          padding-top:14px;">
-                &#128336; &nbsp;{{MEETING_DATE}} &nbsp;|&nbsp; {{MEETING_TIME}}
+              <div style="padding-top:14px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                  <tr>
+                    <td width="16" valign="middle" style="width:16px;padding:0 9px 0 0;"><img src="{{CLOCK_ICON_URL}}" width="16" height="16" alt="" style="display:block;border:0;width:16px;height:16px;" /></td>
+                    <td valign="middle" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;">{{MEETING_DATE}} &nbsp;|&nbsp; {{MEETING_TIME}}</td>
+                  </tr>
+                  <tr>
+                    <td width="16" valign="middle" style="width:16px;padding:8px 9px 0 0;"><img src="{{PIN_ICON_URL}}" width="16" height="16" alt="" style="display:block;border:0;width:16px;height:16px;" /></td>
+                    <td valign="middle" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;padding-top:8px;">{{MEETING_LOCATION}}</td>
+                  </tr>
+                </table>
               </div>
 
               <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;
-                          padding-top:6px;">
-                &#128205; &nbsp;{{MEETING_LOCATION}}
+                          padding-top:12px;">
+                {{MEETING_NOTE}}
               </div>
 
             </td></tr>
@@ -81,20 +89,35 @@
     <tr><td style="padding:0 24px 20px 24px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
 
-        <tr><td style="padding:0 0 8px 0;">
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#003399;">Completed Projects</div>
+        <tr><td style="padding:4px 0 12px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+            <tr>
+              <td width="5" style="width:5px;background-color:#15AA43;font-size:1px;line-height:1px;">&nbsp;</td>
+              <td style="padding:2px 0 2px 10px;font-family:Arial,Helvetica,sans-serif;font-size:19px;font-weight:bold;color:#003399;line-height:1.2;">Completed Projects</td>
+            </tr>
+          </table>
         </td></tr>
 
         {{COMPLETED_CARDS}}
 
-        <tr><td style="padding:8px 0 8px 0;">
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#003399;">Ongoing Projects</div>
+        <tr><td style="padding:24px 0 12px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+            <tr>
+              <td width="5" style="width:5px;background-color:#15AA43;font-size:1px;line-height:1px;">&nbsp;</td>
+              <td style="padding:2px 0 2px 10px;font-family:Arial,Helvetica,sans-serif;font-size:19px;font-weight:bold;color:#003399;line-height:1.2;">Ongoing Projects</td>
+            </tr>
+          </table>
         </td></tr>
 
         {{PROJECT_CARDS}}
 
-        <tr><td style="padding:8px 0 8px 0;">
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#003399;">Current SLB Surveys</div>
+        <tr><td style="padding:24px 0 12px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+            <tr>
+              <td width="5" style="width:5px;background-color:#15AA43;font-size:1px;line-height:1px;">&nbsp;</td>
+              <td style="padding:2px 0 2px 10px;font-family:Arial,Helvetica,sans-serif;font-size:19px;font-weight:bold;color:#003399;line-height:1.2;">Current SLB Surveys</td>
+            </tr>
+          </table>
         </td></tr>
 
         {{SURVEY_CARDS}}
@@ -167,7 +190,7 @@
 
     <!-- FOOTER -->
     <tr><td align="center" style="padding:14px 24px 20px 24px;border-top:1px solid #E0E4EA;background-color:#F9FAFB;">
-      <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#888888;line-height:1.6;">
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#555555;line-height:1.6;">
         Duke Kunshan University Student Leaders Board &nbsp;|&nbsp; dku-slb@dukekunshan.edu.cn
       </div>
     </td></tr>
