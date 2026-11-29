@@ -2,7 +2,7 @@
 
 ## What this project is
 
-The Student Leaders Board (SLB) at Duke Kunshan University (DKU) has a visibility problem. The student body does not know what the board is working on, who the members are, or when to find them. This project is a monthly HTML email newsletter that goes to all ~3,000 people on campus. It is designed once. Every month, a short data collection and fill script produces the finished email. The send is handled by the Officer of Student Experience, who holds the campus-wide email list.
+The Student Leaders Board (SLB) at Duke Kunshan University (DKU) has a visibility problem. The student body does not know what the board is working on, who the members are, or when to find them. This project is a bi-weekly HTML email newsletter that goes to all ~3,000 people on campus. It is designed once. Every issue, a short data collection and fill script produces the finished email. The send is handled by the Officer of Student Experience, who holds the campus-wide email list.
 
 ---
 
@@ -31,13 +31,13 @@ A third, editable design source also exists for making visual changes more easil
 - `editable-source/index.html` + `editable-source/style.css` — real HTML with a real, separate CSS file (normal classes, no inline styles). This is NOT sent as email — email clients (Outlook especially) require inline styles. Changes made here must be manually re-applied to the two inline-style files above before the next send. See `README.md` for the full explanation and workflow.
 - `assets/slb_logo.png` — the SLB logo as a real PNG file (extracted from the base64 data URI that was embedded in the preview HTML).
 
-### Stage 2 — Collect (monthly)
-SLB members fill a Microsoft Form before a set deadline each month. The form covers variable content only. Stable data (office hours, roles) is stored in a separate semester file and only updated when something actually changes.
+### Stage 2 — Collect (every issue)
+SLB members fill the project details form before a set deadline each issue. Each response gives the project title, committee, leads, project period, status (Completed / On-going / Paused), a description, and a photo link (see `Project Details.xlsx`, kept locally and not in git because it contains submitters' email addresses). The form covers variable content only. Stable data (office hours, roles) is stored in a separate semester file and only updated when something actually changes.
 
-### Stage 3 — Assemble (monthly)
+### Stage 3 — Assemble (every issue)
 A Python fill script reads the form export (Excel/CSV) and the semester file, replaces the tokens in the template, and outputs a finished HTML file.
 
-### Stage 4 — Review (monthly)
+### Stage 4 — Review (every issue)
 One person opens the generated HTML in a browser, checks wording, and clicks every link. This step takes about five minutes.
 
 ### Stage 5 — Send
@@ -49,7 +49,7 @@ The finished HTML file is uploaded to the send platform (see Distribution below)
 
 Outlook copy-paste does not work. DKU has ~3,000 people on campus, which eliminates Mailchimp's free tier (500 contact cap) and MailerLite's free tier (1,000 contact cap).
 
-**Current best path:** Ask the Officer of Student Experience what tool Campus Engagement uses for their weekly email. They already send to all 3,000 people every week. Plugging the finished HTML into their existing system avoids new accounts, costs, and IT policy questions.
+**Current best path:** Campus Engagement already sends its weekly email through Mailchimp. The Officer of Student Experience can create a campaign in that account and use Mailchimp's "Code your own" → "Paste in code" option with our finished HTML, so SLB needs no paid account of its own. Project photos must first be uploaded to Mailchimp's Content Studio (or another public host) and their URLs used in the HTML, since local `assets/` paths only work in the browser preview.
 
 **Fallback paid options if a separate SLB account is needed:**
 - Mailchimp Essentials — ~$13/month for up to 5,000 contacts, accepts raw HTML upload
@@ -83,13 +83,12 @@ Both Mailchimp and Brevo accept raw HTML upload, which is the correct workflow. 
 
 1. **Logo bar** — SLB logo centered, white background
 2. **Brand rule** — thin two-tone line, 50% blue / 50% green
-3. **Title block** — "Student Leaders Board Monthly Updates", month, intro paragraph
-4. **Board meeting highlight tile** — green background, 4-sided gold border, skin-highlighted heading, clock emoji + date/time row, pin emoji + location row, italic CTA nudge
-5. **Ongoing Projects + Current SLB Surveys** — stacked full-width, single column, alternating blue/green cards (the alternation runs continuously down the whole stack, not restarting per section). No status/month label box. Every card has a "Project Leader: Name" line.
+3. **Title block** — "Student Leaders Board Bi-Weekly Newsletter" and an intro paragraph (no date line — the newsletter is bi-weekly, not monthly)
+4. **Board meeting highlight tile** — green background with white text, 4-sided gold border, skin-highlighted heading, clock emoji + date/time row, pin emoji + location row
+5. **Completed Projects → Ongoing Projects → Current SLB Surveys** — three sections, stacked full-width, alternating blue/green cards with white text on both colors (the alternation runs continuously down the whole stack, not restarting per section). No status/month label box. Every card has a "Project Leader: Name" line. Project cards (completed and ongoing) also have a "Timeline:" line and a large 220×165 photo on the right; survey cards have a QR code on the right instead.
 6. **Co-Chair Office Hours** — table with blue header row (Member / Hours / Where — no Role column, since the section heading already says "Co-Chair"), two rows for Ivana and Sean, location is "SLB Office (CCTE 3023)"
-7. **Two CTA buttons** — "Office Hours Schedule" (blue) and "SLB Feedback Platform" (green), side by side
-8. **Feedback QR code** — bordered box below the buttons with a QR code (generated via the qrserver.com API, encoding `{{FEEDBACK_URL}}`) and the caption "Scan to open the SLB Feedback Platform"
-9. **Footer** — light grey background, SLB name and email address
+7. **Two QR panels, side by side** — left: "SLB Feedback Platform" (green top border), right: "Office Hours Schedule" (blue top border). Each has a 140px QR code and the line "Scan the QR code or **click here** to access …", where "click here" links to the same page. These replaced the two big CTA buttons (removed 2026-11-29 because they looked heavy).
+8. **Footer** — light grey background, SLB name and email address
 
 ---
 
@@ -98,41 +97,45 @@ Both Mailchimp and Brevo accept raw HTML upload, which is the correct workflow. 
 | Token | What it receives |
 |---|---|
 | `{{LOGO_URL}}` | Hosted URL of the SLB logo PNG |
-| `{{MONTH}}` | e.g. "March 2026" |
 | `{{INTRO}}` | Short opening paragraph, plain text |
-| `{{PROJECT_CARDS}}` | Generated HTML — one full-width card per ongoing project |
+| `{{COMPLETED_CARDS}}` | Generated HTML — one full-width photo card per completed project |
+| `{{PROJECT_CARDS}}` | Generated HTML — one full-width photo card per ongoing project |
 | `{{SURVEY_CARDS}}` | Generated HTML — one full-width card per current SLB survey (formerly `{{INITIATIVE_CARDS}}` / "Future Initiatives") |
 | `{{MEETING_DATE}}` | Next board meeting date, e.g. "Monday, April 6, 2026" |
 | `{{MEETING_TIME}}` | Next board meeting time, e.g. "7:30 – 8:30 PM" |
 | `{{MEETING_LOCATION}}` | Next board meeting location, e.g. "LIB 2001, Duke Kunshan University" |
 | `{{IVANA_HOURS}}` | Ivana's office hours string, e.g. "Mon 2:00–4:00 PM" |
 | `{{SEAN_HOURS}}` | Sean's office hours string |
-| `{{OFFICE_HOURS_URL}}` | Live link to the full office hours schedule page |
-| `{{FEEDBACK_URL}}` | Live link to the SLB recommendations/feedback form |
-| `{{FEEDBACK_QR_URL}}` | QR code image URL for the feedback form — build as `https://api.qrserver.com/v1/create-qr-code/?size=140x140&color=003399&data=` + URL-encoded `{{FEEDBACK_URL}}` |
+| `{{OFFICE_HOURS_URL}}` | Office hours schedule page — currently `https://campus-life.dukekunshan.edu.cn/student-leader-board/home/#meet` |
+| `{{FEEDBACK_URL}}` | SLB Feedback Platform (Qualtrics) — currently `https://duke.qualtrics.com/jfe/form/SV_5BWorkYw7z1VheC` |
+| `{{FEEDBACK_QR_URL}}` | Hosted URL of `assets/qr/feedback-qr.png` (the official QR for the feedback form). Upload it to Mailchimp and paste the URL here |
+| `{{OFFICE_HOURS_QR_URL}}` | QR image for the office hours page — `https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=0&data=` + URL-encoded `{{OFFICE_HOURS_URL}}` |
 
 ---
 
 ## Card HTML models (for the fill script)
 
-### Project card (alternating by index, no survey QR)
-Cards are full-width (no longer in a two-column side-by-side layout) and stack vertically. No status/month label box (the old "Active" / "Planning" / "April" tag on the left has been removed). Each card has a "Project Leader: Name" line so students know who to contact. The blue/green alternation runs continuously across the combined Ongoing Projects + Current SLB Surveys list — index continues into the surveys section rather than resetting.
-Even index (0, 2, 4…) = blue background (`#003399`), white text (`#FFFFFF` heading, `#EAF0FF` body).
-Odd index (1, 3, 5…) = green background (`#15AA43`), dark text (`#00274D` heading and body).
+### Project card (completed + ongoing; alternating by index, photo on the right)
+Cards are full-width and stack vertically. No status/month label box. White text on both colors. The blue/green alternation runs continuously across Completed → Ongoing → Surveys — the index does not reset per section.
+Even index (0, 2, 4…) = blue background (`#003399`). Odd index (1, 3, 5…) = green background (`#15AA43`).
+
+Photos: crop to 4:3 and export at 440×330 (2× the display size, so they stay sharp on phones), JPEG ~80% quality. Keep them under ~50 KB each. Name them `assets/photos/<project-slug>.jpg`. For the actual send, upload them to Mailchimp and use the hosted URL as `src`.
 
 ```html
 <tr>
-  <td style="padding:0 0 8px 0;">
+  <td style="padding:0 0 10px 0;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
       style="border-collapse:collapse;background-color:#003399;">
       <tr>
-        <td valign="middle" style="padding:14px 16px;">
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;
-                      font-weight:bold;color:#FFFFFF;">Project Title</div>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;
-                      color:#EAF0FF;line-height:1.5;padding-top:4px;">One-line description.</div>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;
-                      color:#EAF0FF;font-style:italic;padding-top:6px;">Project Leader: Name</div>
+        <td valign="middle" style="padding:18px;">
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;line-height:1.3;">Project Title</div>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;line-height:1.55;padding-top:6px;">One- or two-sentence description.</div>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#FFFFFF;padding-top:10px;"><b>Timeline:</b> April 2026</div>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#FFFFFF;font-style:italic;padding-top:3px;">Project Leader: Name</div>
+        </td>
+        <td width="220" valign="middle" style="width:220px;padding:12px 12px 12px 0;">
+          <img src="{{PHOTO_URL}}" width="220" height="165" alt="Short description of the photo"
+            style="display:block;border:0;width:220px;height:165px;" />
         </td>
       </tr>
     </table>
@@ -140,10 +143,10 @@ Odd index (1, 3, 5…) = green background (`#15AA43`), dark text (`#00274D` head
 </tr>
 ```
 
-For odd-index cards, swap: `background-color:#15AA43`, text/body color `#00274D`.
+For odd-index cards, change only `background-color` to `#15AA43`.
 
 ### Survey card (same as project card, plus a QR code on the right)
-Cards under "Current SLB Surveys" use the same left-hand content block (title, description, "Project Leader: Name"), but add a second `<td>` on the right holding a QR code in a white box, linking to that survey's form. Build the QR image URL as `https://api.qrserver.com/v1/create-qr-code/?size=66x66&color=<hex-without-#>&data=<URL-encoded survey form link>` — use `00274D` as the QR color on green cards and `003399` on blue cards so it reads clearly against the white box.
+Cards under "Current SLB Surveys" use the same left-hand content block (title, description, "Project Leader: Name"), but add a second `<td>` on the right holding a QR code in a white box, linking to that survey's form. Build the QR image URL as `https://api.qrserver.com/v1/create-qr-code/?size=76x76&color=<hex-without-#>&data=<URL-encoded survey form link>` — use `00274D` as the QR color on green cards and `003399` on blue cards so it reads clearly against the white box.
 
 ```html
 <tr>
@@ -151,19 +154,19 @@ Cards under "Current SLB Surveys" use the same left-hand content block (title, d
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
       style="border-collapse:collapse;background-color:#15AA43;">
       <tr>
-        <td valign="middle" style="padding:14px 16px;">
+        <td valign="middle" style="padding:18px;">
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;
+                      font-weight:bold;color:#FFFFFF;">Survey Title</div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;
-                      font-weight:bold;color:#00274D;">Survey Title</div>
+                      color:#FFFFFF;line-height:1.55;padding-top:6px;">One-line description.</div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;
-                      color:#00274D;line-height:1.5;padding-top:4px;">One-line description.</div>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;
-                      color:#00274D;font-style:italic;padding-top:6px;">Project Leader: Name</div>
+                      color:#FFFFFF;font-style:italic;padding-top:10px;">Project Leader: Name</div>
         </td>
-        <td width="86" valign="middle" align="center" style="padding:10px 14px 10px 0;">
+        <td width="96" valign="middle" align="center" style="width:96px;padding:12px 14px 12px 0;">
           <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background-color:#FFFFFF;">
             <tr><td style="padding:5px;">
-              <img src="{{SURVEY_QR_URL}}" width="66" height="66" alt="QR code to the survey form"
-                style="display:block;border:0;width:66px;height:66px;" />
+              <img src="{{SURVEY_QR_URL}}" width="76" height="76" alt="QR code to the survey form"
+                style="display:block;border:0;width:76px;height:76px;" />
             </td></tr>
           </table>
         </td>
@@ -203,6 +206,9 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 
 ## What has been decided and should not change
 
+- Newsletter is bi-weekly; no month/date line under the title (changed 2026-11-29)
+- No "All students are welcome" line on the meeting tile (removed 2026-11-29)
+- White text on all green backgrounds, matching the blue cards (changed 2026-11-29). Note: white on `#15AA43` is lower contrast than white on blue, so text on green cards is kept at 13px+ body / 15px titles
 - Clean white background — the tower watermark was tried and removed because it hurt readability
 - Logo centered at the top
 - Projects and surveys stack as full-width alternating blue/green cards, not side-by-side columns (changed 2026-09-25 — two narrow columns felt cramped)
@@ -214,8 +220,7 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 - SLB Office is written as "SLB Office (CCTE 3023)" so the room number is explicit
 - Brand rule below the logo is 50% blue / 50% green (changed 2026-09-25 from a 60/40 split)
 - The board meeting tile uses the 4-sided gold border approach (outer table cell as border, inner green table as content)
-- Two buttons at the bottom, not one
-- A QR code (linking to the SLB Feedback Platform) sits in its own bordered box directly below the two buttons, for people who'd rather scan than click
+- No big CTA buttons. Instead, two QR panels side by side at the bottom (feedback platform, then office hours), each with a "click here" link for people reading on the device they'd scan with
 
 ---
 

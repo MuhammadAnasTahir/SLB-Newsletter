@@ -1,6 +1,6 @@
-# SLB Monthly Newsletter
+# SLB Bi-Weekly Newsletter
 
-Monthly HTML email newsletter for the Duke Kunshan University Student Leaders Board (SLB). Full project background, pipeline, and design decisions are in [`SLB_NEWSLETTER_CONTEXT.md`](SLB_NEWSLETTER_CONTEXT.md) — read that first.
+Bi-weekly HTML email newsletter for the Duke Kunshan University Student Leaders Board (SLB). Full project background, pipeline, and design decisions are in [`SLB_NEWSLETTER_CONTEXT.md`](SLB_NEWSLETTER_CONTEXT.md) — read that first.
 
 ## Files in this repo
 
@@ -10,6 +10,8 @@ Monthly HTML email newsletter for the Duke Kunshan University Student Leaders Bo
 | `slb_newsletter_preview.html` | The production design with sample content, all CSS **inlined** into `style="..."` on every element. This is what a browser or email client actually renders. | Generated from `editable-source/` (see below) |
 | `slb_newsletter_template.html` | Same as the preview, but with `{{TOKENS}}` in place of monthly content, for the fill script to populate | Generated from `editable-source/` (see below) |
 | `assets/slb_logo.png` | The SLB logo, extracted as a real PNG (previously only existed embedded as base64 inside the preview HTML) | — |
+| `assets/qr/feedback-qr.png` | Official QR code for the SLB Feedback Platform (Qualtrics) | — |
+| `assets/photos/` | Project photos, cropped to 4:3 at 440×330 and compressed (~20–40 KB each) | Any image editor |
 
 ## Why two versions exist
 
@@ -24,7 +26,8 @@ If you change the design in `editable-source/`, the change must be manually re-a
 
 1. **To tweak colors, spacing, or text and see it live:** open `editable-source/index.html` in VS Code, install the "Live Server" extension, right-click → "Open with Live Server".
 2. **To check what the actual email looks like:** double-click `slb_newsletter_preview.html` to open it in your browser.
-3. **To send the newsletter each month:** follow the 5-stage pipeline in `SLB_NEWSLETTER_CONTEXT.md` (collect form responses → fill `slb_newsletter_template.html` → review → send).
+3. **To send each issue:** follow the 5-stage pipeline in `SLB_NEWSLETTER_CONTEXT.md` (collect form responses → fill `slb_newsletter_template.html` → review → send).
+4. **Sending through Mailchimp:** Campus Engagement's Mailchimp account can send it; no SLB subscription is needed. Upload the project photos to Mailchimp's Content Studio, replace each `assets/photos/...` path with the hosted URL, then create a campaign using **Code your own → Paste in code**.
 
 ## Brand reference
 
