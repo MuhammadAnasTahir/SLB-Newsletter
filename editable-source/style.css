@@ -365,6 +365,15 @@ body {
   line-height: 1.6;
 }
 
+.footer .footer-link {
+  padding-top: 6px;
+}
+
+.footer .footer-link a {
+  color: var(--brand-blue);
+  font-weight: bold;
+}
+
 @media (max-width: 620px) {
   .email-card {
     width: 100%;

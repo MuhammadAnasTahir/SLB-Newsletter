@@ -88,7 +88,7 @@ Both Mailchimp and Brevo accept raw HTML upload, which is the correct workflow. 
 5. **Completed Projects → Ongoing Projects → Current SLB Surveys** — three sections, stacked full-width, alternating blue/green cards with white text on both colors (the alternation runs continuously down the whole stack, not restarting per section). No status/month label box. Every card has a "Project Leader: Name" line. Project cards (completed and ongoing) also have a "Timeline:" line and a large 270×210 photo on the right; survey cards have a QR code on the right instead.
 6. **Co-Chair Office Hours** — table with blue header row (Member / Hours / Where — no Role column, since the section heading already says "Co-Chair"), two rows for Ivana and Sean, location is "SLB Office (CCTE 3023)"
 7. **Two QR panels, side by side** — left: "SLB Feedback Platform" (green top border), right: "Office Hours Schedule" (blue top border). Each has a 140px branded QR code (SLB blue, SLB logo in the centre — made with `tools/make_branded_qr.py`) and the line "Scan the QR code or **click here** to access …", where "click here" links to the same page. These replaced the two big CTA buttons (removed 2026-11-29 because they looked heavy).
-8. **Footer** — light grey background, SLB name and email address
+8. **Footer** — light grey background, SLB name and email address, plus a "Visit SLB Website" link to https://campus-life.dukekunshan.edu.cn/student-leader-board/home/
 
 ---
 
@@ -216,6 +216,7 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 
 - **No flexbox, no CSS grid, no external stylesheets.** Everything must be table-based HTML with inline styles. This is not optional — Outlook desktop renders HTML using Word's engine and will silently break any modern CSS.
 - **No external image sources** unless images are hosted at a public URL. Data URIs work in browsers but some email clients strip them. For production sends, images must be hosted.
+- **Every link opens in a new tab:** give each `<a>` `target="_blank" rel="noopener"`.
 - **No `<form>` tags inside the HTML.** Buttons are `<a>` tags styled as buttons, not form elements.
 - **No custom fonts.** Arial only. Overpass and Interstate cannot be loaded in email clients.
 - **VML markup** is used for background images in Outlook (the `<!--[if gte mso 9]>` blocks). Do not remove these.
