@@ -110,6 +110,7 @@ Both Mailchimp and Brevo accept raw HTML upload, which is the correct workflow. 
 | `{{FEEDBACK_URL}}` | SLB Feedback Platform (Qualtrics) — currently `https://duke.qualtrics.com/jfe/form/SV_5BWorkYw7z1VheC` |
 | `{{FEEDBACK_QR_URL}}` | Hosted URL of `assets/qr/feedback-qr.png`. Upload it to Mailchimp and paste the URL here |
 | `{{OFFICE_HOURS_QR_URL}}` | Hosted URL of `assets/qr/office-hours-qr.png`. Upload it to Mailchimp and paste the URL here |
+| `{{BRAND_RULE_URL}}` | Hosted URL of `assets/brand-rule.png` (the blue/green line under the logo) |
 | `{{CLOCK_ICON_URL}}` / `{{PIN_ICON_URL}}` | Hosted URLs of `assets/icons/clock.png` and `assets/icons/pin.png` (white icons for the meeting tile; emojis were dropped because they render inconsistently across email apps) |
 | `{{MEETING_NOTE}}` | Optional line under the meeting details (plain, not italic), e.g. `<b>Note:</b> Last Public Board Meeting of the Current Cohort and of 2026.` Leave empty if not needed |
 
@@ -130,7 +131,7 @@ Photos: crop and export at 540×460 (2× the display size, so they stay sharp on
       style="border-collapse:collapse;background-color:#003399;">
       <tr>
         <td width="236" valign="middle" style="width:236px;padding:18px 16px 18px 18px;">
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;line-height:1.3;"><span style="color:#FFFFFF;text-decoration:underline;text-decoration-color:#FFFFFF;">Project Title</span></div>
+          <table role="presentation" cellpadding="0" cellspacing="0" bgcolor="#003399" style="border-collapse:collapse;background-color:#003399;"><tr><td bgcolor="#003399" style="background-color:#003399;border-bottom:2px solid #FFFFFF;padding-bottom:2px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;line-height:1.3;">Project Title</td></tr></table>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;line-height:1.55;padding-top:6px;">One- or two-sentence description.</div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;padding-top:22px;"><b>Timeline:</b> April 2026</div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;padding-top:4px;"><b>Project Leader:</b> Name (COMMITTEE)</div>
@@ -219,8 +220,8 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 - **Every link opens in a new tab:** give each `<a>` `target="_blank" rel="noopener"`.
 - **Never put spacing (padding/margin) on a `<div>`.** Classic Outlook ignores it, so lines collapse together. Put each spaced line in its own table cell instead: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;"><tr><td style="font-size:13px;color:#FFFFFF;padding-top:22px;">…</td></tr></table>`. The card snippets below use `<div>`s for readability; convert them like this before sending. Centred content needs `align="center"` on its own cell, because a nested cell does not inherit centring.
 - **Inside a coloured tile, give every inner table and cell the tile's colour** (`bgcolor` + `background-color`), and keep a tile's spaced lines as rows of one table rather than separate stacked tables. Otherwise Outlook shows thin white lines between them.
-- **Underlined text:** put the colour and underline on a `<span>` around the text, or Outlook draws the underline in black.
-- **Thin coloured lines** (e.g. the 3px brand rule) need `height="3"` plus `line-height:3px;font-size:3px;mso-line-height-rule:exactly;`, or Outlook makes them as tall as a line of text.
+- **No `text-decoration:underline` on coloured text.** Classic Outlook (Word) always draws it in black, whatever colour you set. Tile titles instead sit in a small table cell with `border-bottom:2px solid #FFFFFF;padding-bottom:2px;`. This was tested by passing the HTML through Word.
+- **Thin coloured lines must be images.** Outlook makes a table row at least one text line tall, so the 3px blue/green brand rule is `assets/brand-rule.png` (1104×6, shown at 552×3).
 - **White page, no frame:** the page behind the newsletter is white and the 600px card has no border, so it blends into the email window.
 - **No `display:inline` highlights.** Outlook stretches them across the full width. The meeting heading's cream highlight is a small table cell that only spans the text.
 - **Every coloured table/cell also carries a `bgcolor="#hex"` attribute** next to its inline `background-color`, because some email apps keep the attribute but strip the CSS.
