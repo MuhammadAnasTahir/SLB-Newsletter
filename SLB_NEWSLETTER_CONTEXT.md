@@ -148,7 +148,7 @@ Photos: crop and export at 540×420 (2× the display size, so they stay sharp on
 For odd-index cards, change only `background-color` to `#15AA43`.
 
 ### Project card without a photo
-Photos are optional. When a project has none, use a single full-width text cell with even 18px padding. Text-only cards are not limited to ~140 characters, but keep descriptions to one or two sentences so the newsletter stays scannable. Use "Project Leaders:" (plural) and comma-separate names when there is more than one leader.
+Photos are optional. When a project has none, use a single full-width text cell with even 18px padding. Text-only cards are not limited to ~140 characters, but keep descriptions to one or two sentences so the newsletter stays scannable. Use "Project Leaders:" (plural) and comma-separate names when there is more than one leader. If a project has no named leader or timeline yet, drop both lines and show a single `<b>Committee:</b> UEA` line in their place (same style and 22px gap).
 
 ```html
 <tr>
