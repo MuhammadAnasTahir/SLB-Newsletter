@@ -351,41 +351,19 @@ body {
 
 /* Committee abbreviations key */
 .committee-key {
-  padding: 0 24px 28px 24px;
+  padding: 0 24px 16px 24px;
+  text-align: center;
+  font-size: 11px;
+  color: #555555;
+  line-height: 1.7;
 }
 
-.committee-key table {
-  width: 100%;
-  border-collapse: collapse;
-  border: 1px solid var(--border-grey);
-  font-size: 13px;
+.committee-key span {
+  white-space: nowrap;
 }
 
-.committee-key caption {
-  text-align: left;
-  padding: 12px 14px 6px 14px;
-  font-size: 14px;
-  font-weight: bold;
+.committee-key span b {
   color: var(--brand-blue);
-  border: 1px solid var(--border-grey);
-  border-bottom: none;
-}
-
-.committee-key th,
-.committee-key td {
-  text-align: left;
-  padding: 8px 14px;
-  border-bottom: 1px solid #EEEEEE;
-}
-
-.committee-key th {
-  width: 36px;
-  color: var(--brand-blue);
-}
-
-.committee-key td {
-  padding-left: 0;
-  color: var(--body-text);
 }
 
 /* Footer */
