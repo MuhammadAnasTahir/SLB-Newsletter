@@ -20,7 +20,7 @@
   --muted-text: #666666;
   --footer-text: #888888;
   --footer-bg: #F9FAFB;
-  --page-bg: #F5F6F8;
+  --page-bg: #FFFFFF;
 }
 
 * {
@@ -44,7 +44,6 @@ body {
   width: 600px;
   max-width: 600px;
   background-color: #FFFFFF;
-  border: 1px solid var(--border-grey);
 }
 
 /* Logo bar */

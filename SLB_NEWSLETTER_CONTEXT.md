@@ -130,7 +130,7 @@ Photos: crop and export at 540×460 (2× the display size, so they stay sharp on
       style="border-collapse:collapse;background-color:#003399;">
       <tr>
         <td width="236" valign="middle" style="width:236px;padding:18px 16px 18px 18px;">
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;line-height:1.3;text-decoration:underline;">Project Title</div>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;line-height:1.3;"><span style="color:#FFFFFF;text-decoration:underline;text-decoration-color:#FFFFFF;">Project Title</span></div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;line-height:1.55;padding-top:6px;">One- or two-sentence description.</div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;padding-top:22px;"><b>Timeline:</b> April 2026</div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;padding-top:4px;"><b>Project Leader:</b> Name (COMMITTEE)</div>
@@ -219,6 +219,9 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 - **Every link opens in a new tab:** give each `<a>` `target="_blank" rel="noopener"`.
 - **Never put spacing (padding/margin) on a `<div>`.** Classic Outlook ignores it, so lines collapse together. Put each spaced line in its own table cell instead: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;"><tr><td style="font-size:13px;color:#FFFFFF;padding-top:22px;">…</td></tr></table>`. The card snippets below use `<div>`s for readability; convert them like this before sending. Centred content needs `align="center"` on its own cell, because a nested cell does not inherit centring.
 - **Inside a coloured tile, give every inner table and cell the tile's colour** (`bgcolor` + `background-color`), and keep a tile's spaced lines as rows of one table rather than separate stacked tables. Otherwise Outlook shows thin white lines between them.
+- **Underlined text:** put the colour and underline on a `<span>` around the text, or Outlook draws the underline in black.
+- **Thin coloured lines** (e.g. the 3px brand rule) need `height="3"` plus `line-height:3px;font-size:3px;mso-line-height-rule:exactly;`, or Outlook makes them as tall as a line of text.
+- **White page, no frame:** the page behind the newsletter is white and the 600px card has no border, so it blends into the email window.
 - **No `display:inline` highlights.** Outlook stretches them across the full width. The meeting heading's cream highlight is a small table cell that only spans the text.
 - **Every coloured table/cell also carries a `bgcolor="#hex"` attribute** next to its inline `background-color`, because some email apps keep the attribute but strip the CSS.
 - **Don't copy-paste the newsletter into the new Outlook / Outlook on the web.** Its paste filter drops tile colours and text styling. Use Mailchimp, or classic Outlook's "Insert as Text".
@@ -241,7 +244,7 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 - Project photos are 270×230 with an identical 12px gap above, right of and below every photo; the photo sets the tile height. To keep that gap consistent, each description must be about 140 characters or less (one or two short sentences) so the text never grows taller than the photo (changed 2026-11-29)
 - Every "Project Leader:" line ends with the leader's committee abbreviation in brackets, e.g. "Khadija Masood (UEA)". Committees: UEA (University and External Affairs), SAW (Student Advocacy and Welfare), IDI (Intercultural Engagement, Diversity and Inclusion), plus EXEC (Executive Committee). Join it to the name with `&nbsp;` so it never wraps onto its own line. Take it from the "Committee/Portfolio" column of the project form
 - Office hours table: co-chairs listed by full name; column headers and cells are centre-aligned (changed 2026-11-30)
-- Clean white background — the tower watermark was tried and removed because it hurt readability
+- Clean white background, including the page behind the newsletter (no grey frame, no card border; changed 2026-11-30) — the tower watermark was tried and removed because it hurt readability
 - Logo centered at the top
 - Projects and surveys stack as full-width alternating blue/green cards, not side-by-side columns (changed 2026-09-25 — two narrow columns felt cramped)
 - Cards carry no status/month label box ("Active" / "Planning" / "April" tags were removed 2026-09-26 as unnecessary clutter)
