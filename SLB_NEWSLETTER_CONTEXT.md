@@ -217,6 +217,8 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 - **No flexbox, no CSS grid, no external stylesheets.** Everything must be table-based HTML with inline styles. This is not optional — Outlook desktop renders HTML using Word's engine and will silently break any modern CSS.
 - **No external image sources** unless images are hosted at a public URL. Data URIs work in browsers but some email clients strip them. For production sends, images must be hosted.
 - **Every link opens in a new tab:** give each `<a>` `target="_blank" rel="noopener"`.
+- **Every coloured table/cell also carries a `bgcolor="#hex"` attribute** next to its inline `background-color`, because some email apps keep the attribute but strip the CSS.
+- **Don't copy-paste the newsletter into the new Outlook / Outlook on the web.** Its paste filter drops tile colours and text styling. Use Mailchimp, or classic Outlook's "Insert as Text".
 - **No `<form>` tags inside the HTML.** Buttons are `<a>` tags styled as buttons, not form elements.
 - **No custom fonts.** Arial only. Overpass and Interstate cannot be loaded in email clients.
 - **VML markup** is used for background images in Outlook (the `<!--[if gte mso 9]>` blocks). Do not remove these.
