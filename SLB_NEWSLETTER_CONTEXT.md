@@ -9,8 +9,8 @@ The Student Leaders Board (SLB) at Duke Kunshan University (DKU) has a visibilit
 ## People involved
 
 - **Muhammad Anas Tahir** — SLB member, project owner, the person you are helping
-- **Ivana** — SLB Co-Chair
-- **Sean** — SLB Co-Chair
+- **Ivana Nikolova** — SLB Co-Chair
+- **Sean Wan** — SLB Co-Chair
 - **Avena Daley** — Content Planner, named in the SLB media strategy document
 - **Ghulam** — Designer and Account Manager for SLB social media
 - **Officer of Student Experience** — holds the campus email list and handles the actual send
@@ -200,12 +200,12 @@ Cards under "Current SLB Surveys" use the same left-hand content block (title, d
 No Role column — the section heading already says "Co-Chair Office Hours". Columns are Member / Hours / Where.
 ```html
 <tr>
-  <td style="padding:9px 10px;border-bottom:1px solid #EEE;
+  <td align="center" style="text-align:center;padding:9px 10px;border-bottom:1px solid #EEE;
              font-family:Arial,Helvetica,sans-serif;font-size:13px;
-             color:#000000;font-weight:bold;">Ivana</td>
-  <td style="padding:9px 10px;border-bottom:1px solid #EEE;
+             color:#000000;font-weight:bold;">Ivana Nikolova</td>
+  <td align="center" style="text-align:center;padding:9px 10px;border-bottom:1px solid #EEE;
              font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#333333;">Monday 12:00–1:00 PM</td>
-  <td style="padding:9px 10px;border-bottom:1px solid #EEE;
+  <td align="center" style="text-align:center;padding:9px 10px;border-bottom:1px solid #EEE;
              font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#333333;">SLB Office (CCTE 3023)</td>
 </tr>
 ```
@@ -234,6 +234,7 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 - Tile titles are underlined; "Timeline:" and "Project Leader:" share one format (13px, bold label, plain value, not italic) with a blank-line gap (22px) after the description (changed 2026-11-29)
 - Project photos are 270×210 with an identical 12px gap above, right of and below every photo; the photo sets the tile height. To keep that gap consistent, each description must be about 140 characters or less (one or two short sentences) so the text never grows taller than the photo (changed 2026-11-29)
 - Every "Project Leader:" line ends with the leader's committee abbreviation in brackets, e.g. "Khadija Masood (UEA)". Committees: UEA (University and External Affairs), SAW (Student Advocacy and Welfare), IDI (Intercultural Engagement, Diversity and Inclusion), plus EXEC (Executive Committee). Join it to the name with `&nbsp;` so it never wraps onto its own line. Take it from the "Committee/Portfolio" column of the project form
+- Office hours table: co-chairs listed by full name; column headers and cells are centre-aligned (changed 2026-11-30)
 - Clean white background — the tower watermark was tried and removed because it hurt readability
 - Logo centered at the top
 - Projects and surveys stack as full-width alternating blue/green cards, not side-by-side columns (changed 2026-09-25 — two narrow columns felt cramped)
