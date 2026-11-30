@@ -32,7 +32,7 @@ A third, editable design source also exists for making visual changes more easil
 - `assets/slb_logo.png` — the SLB logo as a real PNG file (extracted from the base64 data URI that was embedded in the preview HTML).
 
 ### Stage 2 — Collect (every issue)
-SLB members fill the project details form before a set deadline each issue. Each response gives the project title, committee, leads, project period, status (Completed / On-going / Paused), a description, and a photo link (see `Project Details.xlsx`, kept locally and not in git because it contains submitters' email addresses). The form covers variable content only. Stable data (office hours, roles) is stored in a separate semester file and only updated when something actually changes.
+SLB members fill the project details form before a set deadline each issue. Each response gives the project title, committee, leads, project period, status (Completed / On-going / Paused), a description, and a photo link (the Qualtrics export, e.g. `SLB - 2026 Impact Report Data Collection_<date>.xlsx`, kept locally and not in git because it contains submitters' email addresses). Tile descriptions are short summaries of columns H–K (What was the project about / Key activities & results / Challenges & next steps / Impact). The form covers variable content only. Stable data (office hours, roles) is stored in a separate semester file and only updated when something actually changes.
 
 ### Stage 3 — Assemble (every issue)
 A Python fill script reads the form export (Excel/CSV) and the semester file, replaces the tokens in the template, and outputs a finished HTML file.
