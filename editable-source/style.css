@@ -233,14 +233,14 @@ body {
   padding: 0;
 }
 
-/* Project photo (completed + ongoing cards). Source images are 540x420, shown at half size.
-   The photo sets the tile height (210px + 12px gap top/right/bottom), so descriptions must stay short
+/* Project photo (completed + ongoing cards). Source images are 540x460, shown at half size.
+   The photo sets the tile height (230px + 12px gap top/right/bottom), so descriptions must stay short
    enough (~140 characters) that the text never grows taller than the photo. */
 .card-photo {
   flex: 0 0 auto;
   display: block;
   width: 270px;
-  height: 210px;
+  height: 230px;
   object-fit: cover;
 }
 

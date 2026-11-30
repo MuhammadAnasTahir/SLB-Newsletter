@@ -12,7 +12,7 @@ Bi-weekly HTML email newsletter for the Duke Kunshan University Student Leaders 
 | `assets/slb_logo.png` | The SLB logo, extracted as a real PNG (previously only existed embedded as base64 inside the preview HTML) | — |
 | `assets/qr/` | Branded QR codes for the feedback platform and office hours page | Regenerate with `tools/make_branded_qr.py` |
 | `tools/make_branded_qr.py` | Makes an SLB-branded QR (SLB blue, logo in the middle) for any link and checks that it scans | `python tools/make_branded_qr.py "<link>" assets/qr/<name>.png` |
-| `assets/photos/` | Project photos, cropped to 540×420 and compressed (~25–50 KB each) | Any image editor |
+| `assets/photos/` | Project photos, cropped to 540×460 and compressed (~25–50 KB each) | Any image editor |
 
 ## Why two versions exist
 
