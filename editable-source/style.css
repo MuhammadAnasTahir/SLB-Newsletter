@@ -352,15 +352,16 @@ body {
 /* Committee abbreviations key */
 .committee-key {
   margin-top: -12px;
-  padding: 0 24px 20px 24px;
-  text-align: center;
-  font-size: 11px;
-  color: #555555;
-  line-height: 1.7;
+  padding: 8px 24px 24px 24px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--body-text);
+  line-height: 1.8;
 }
 
-.committee-key span {
-  white-space: nowrap;
+.committee-key .committee-title {
+  font-size: 16px;
+  color: var(--brand-blue);
 }
 
 .committee-key span b {
