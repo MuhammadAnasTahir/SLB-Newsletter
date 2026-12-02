@@ -86,7 +86,7 @@ Both Mailchimp and Brevo accept raw HTML upload, which is the correct workflow. 
 3. **Title block** — "Student Leaders Board Bi-Weekly Newsletter" and an intro paragraph (no date line — the newsletter is bi-weekly, not monthly)
 4. **Board meeting highlight tile** — green background with white text, 4-sided gold border, skin-highlighted heading, white clock icon + date/time row, white pin icon + location row
 5. **Completed Projects → Ongoing Projects → Current SLB Surveys** — three sections, stacked full-width, alternating blue/green cards with white text on both colors (the alternation runs continuously down the whole stack, not restarting per section). No status/month label box. Every card has a "Project Leader: Name" line. Project cards (completed and ongoing) also have a "Timeline:" line and a large 270×230 photo on the right; survey cards have a QR code on the right instead.
-6. **Co-Chair Office Hours** — table with blue header row (Member / Hours / Where — no Role column, since the section heading already says "Co-Chair"), two rows for Ivana and Sean, location is "SLB Office (CCTE 3023)"
+6. **Co-Chair Office Hours** — table with blue header row (Name / Hours / Where — no Role column, since the section heading already says "Co-Chair"), two rows for Ivana and Sean, location is "SLB Office (CCTE 3023)"
 7. **Two QR panels, side by side** — left: "SLB Feedback Platform" (green top border), right: "Office Hours Schedule" (blue top border). Each has a 140px branded QR code (SLB blue, SLB logo in the centre — made with `tools/make_branded_qr.py`) and the line "Scan the QR code or **click here** to access …", where "click here" links to the same page. These replaced the two big CTA buttons (removed 2026-11-29 because they looked heavy).
 8. **Committee Abbreviations** — a left-aligned "Committees" key (16px heading, 14px lines), one committee per line, directly under the board meeting box (moved from the bottom 2026-12-02) (a full table was too big) spelling out UEA, SAW and IDI, so readers understand the tags on "Project Leader:" lines (added 2026-11-30 from feedback). Keep it in step with any committee used on a card
 9. **Footer** — light grey background, SLB name and email address, plus a "Visit SLB Website" link to https://campus-life.dukekunshan.edu.cn/student-leader-board/home/
@@ -199,7 +199,7 @@ Cards under "Current SLB Surveys" use the same left-hand content block (title, d
 ```
 
 ### Office hours table row
-No Role column — the section heading already says "Co-Chair Office Hours". Columns are Member / Hours / Where.
+No Role column — the section heading already says "Co-Chair Office Hours". Columns are Name / Hours / Where.
 ```html
 <tr>
   <td align="center" style="text-align:center;padding:9px 10px;border-bottom:1px solid #EEE;
