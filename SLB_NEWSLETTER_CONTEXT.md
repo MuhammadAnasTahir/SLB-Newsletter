@@ -131,11 +131,11 @@ Photos: crop and export at 540×460 (2× the display size, so they stay sharp on
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
       style="border-collapse:collapse;background-color:#003399;">
       <tr>
-        <td width="236" valign="middle" style="width:236px;padding:18px 16px 18px 18px;">
-          <table role="presentation" cellpadding="0" cellspacing="0" bgcolor="#003399" style="border-collapse:collapse;background-color:#003399;"><tr><td bgcolor="#003399" style="background-color:#003399;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;line-height:1.3;">Project Title</td></tr></table>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;line-height:1.55;padding-top:6px;">One- or two-sentence description.</div>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;padding-top:22px;"><b>Timeline:</b> April 2026</div>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#FFFFFF;padding-top:4px;"><b>Project Leader:</b> Name (COMMITTEE)</div>
+        <td width="276" valign="middle" style="width:276px;padding:18px 16px 18px 18px;">
+          <table role="presentation" cellpadding="0" cellspacing="0" bgcolor="#003399" style="border-collapse:collapse;background-color:#003399;"><tr><td bgcolor="#003399" style="background-color:#003399;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#FFFFFF;line-height:1.3;">Project Title</td></tr></table>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#FFFFFF;line-height:1.55;padding-top:6px;">One- or two-sentence description.</div>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#FFFFFF;padding-top:16px;"><b>Timeline:</b> April 2026</div>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#FFFFFF;padding-top:4px;"><b>Project Leader:</b> Name (COMMITTEE)</div>
         </td>
         <td width="270" valign="middle" style="width:270px;padding:12px 12px 12px 0;">
           <img src="{{PHOTO_URL}}" width="270" height="230" alt="Short description of the photo"
@@ -177,12 +177,12 @@ Cards under "Current SLB Surveys" use the same left-hand content block (title, d
       style="border-collapse:collapse;background-color:#15AA43;">
       <tr>
         <td valign="middle" style="padding:18px;">
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:17px;
                       font-weight:bold;color:#FFFFFF;text-decoration:underline;">Survey Title</div>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;
                       color:#FFFFFF;line-height:1.55;padding-top:6px;">One-line description.</div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;
-                      color:#FFFFFF;padding-top:22px;"><b>Project Leader:</b> Name (COMMITTEE)</div>
+                      color:#FFFFFF;padding-top:16px;"><b>Project Leader:</b> Name (COMMITTEE)</div>
         </td>
         <td width="96" valign="middle" align="center" style="width:96px;padding:12px 14px 12px 0;">
           <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background-color:#FFFFFF;">
@@ -229,7 +229,7 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 - **No `<form>` tags inside the HTML.** Buttons are `<a>` tags styled as buttons, not form elements.
 - **No custom fonts.** Arial only. Overpass and Interstate cannot be loaded in email clients.
 - **VML markup** is used for background images in Outlook (the `<!--[if gte mso 9]>` blocks). Do not remove these.
-- **All widths in px**, not percentages, inside the content column. The content column is 600px wide.
+- **All widths in px**, not percentages, inside the content column. The content column is 640px wide.
 - **No `border-radius`** on table cells. It is used only on `<td>` elements acting as button containers, where Outlook ignores it gracefully.
 
 ---
@@ -246,6 +246,7 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 - Coco Zhang is credited as "(Former Chief Sustainability Officer)" instead of "(EXEC)", so no EXEC tag or key entry is used (changed 2026-12-02)
 - Every "Project Leader:" line ends with the leader's committee abbreviation in brackets, e.g. "Khadija Masood (UEA)". Committees: UEA (University and External Affairs), SAW (Student Advocacy and Welfare), IDI (Intercultural Engagement, Diversity and Inclusion), plus EXEC (Executive Committee). Join it to the name with `&nbsp;` so it never wraps onto its own line. Take it from the "Committee/Portfolio" column of the project form
 - Office hours table: co-chairs listed by full name; column headers and cells are centre-aligned (changed 2026-11-30)
+- Larger tile text for readability: titles 17px, descriptions 15px, Timeline/Project Leader 14px; email widened to 640px to make room (changed 2026-12-02)
 - Clean white background, including the page behind the newsletter (no grey frame, no card border; changed 2026-11-30) — the tower watermark was tried and removed because it hurt readability
 - Logo centered at the top
 - Projects and surveys stack as full-width alternating blue/green cards, not side-by-side columns (changed 2026-09-25 — two narrow columns felt cramped)
