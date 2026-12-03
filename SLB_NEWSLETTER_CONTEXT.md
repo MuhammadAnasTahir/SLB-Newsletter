@@ -120,8 +120,8 @@ Both Mailchimp and Brevo accept raw HTML upload, which is the correct workflow. 
 ## Card HTML models (for the fill script)
 
 ### Project card (completed + ongoing; alternating by index, photo on the right)
-Cards are full-width and stack vertically. No status/month label box. White text on both colors. The blue/green alternation runs continuously across Completed → Ongoing → Surveys — the index does not reset per section.
-Even index (0, 2, 4…) = blue background (`#003399`). Odd index (1, 3, 5…) = green background (`#15AA43`).
+Cards are full-width and stack vertically. No status/month label box.
+All cards are white with a light grey border.
 
 Photos: crop and export at 540×460 (2× the display size, so they stay sharp on phones), JPEG ~80% quality. Keep them under ~50 KB each. Name them `assets/photos/<project-slug>.jpg`. For the actual send, upload them to Mailchimp and use the hosted URL as `src`.
 
@@ -129,13 +129,13 @@ Photos: crop and export at 540×460 (2× the display size, so they stay sharp on
 <tr>
   <td style="padding:0 0 10px 0;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
-      style="border-collapse:collapse;background-color:#003399;">
+      style="border-collapse:collapse;background-color:#333333;border:1px solid #DDE2EA;">
       <tr>
         <td width="276" valign="middle" style="width:276px;padding:18px 16px 18px 18px;">
-          <table role="presentation" cellpadding="0" cellspacing="0" bgcolor="#003399" style="border-collapse:collapse;background-color:#003399;"><tr><td bgcolor="#003399" style="background-color:#003399;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#FFFFFF;line-height:1.3;">Project Title</td></tr></table>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#FFFFFF;line-height:1.55;padding-top:6px;">One- or two-sentence description.</div>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#FFFFFF;padding-top:16px;"><b>Timeline:</b> April 2026</div>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#FFFFFF;padding-top:4px;"><b>Project Leader:</b> Name (COMMITTEE)</div>
+          <table role="presentation" cellpadding="0" cellspacing="0" bgcolor="#003399" style="border-collapse:collapse;background-color:#333333;border:1px solid #DDE2EA;"><tr><td bgcolor="#003399" style="background-color:#333333;border:1px solid #DDE2EA;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#003399;line-height:1.3;">Project Title</td></tr></table>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#333333;line-height:1.55;padding-top:6px;">One- or two-sentence description.</div>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#333333;padding-top:16px;"><b>Timeline:</b> April 2026</div>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#333333;padding-top:4px;"><b>Project Leader:</b> Name (COMMITTEE)</div>
         </td>
         <td width="270" valign="middle" style="width:270px;padding:12px 12px 12px 0;">
           <img src="{{PHOTO_URL}}" width="270" height="230" alt="Short description of the photo"
@@ -147,7 +147,6 @@ Photos: crop and export at 540×460 (2× the display size, so they stay sharp on
 </tr>
 ```
 
-For odd-index cards, change only `background-color` to `#15AA43`.
 
 ### Project card without a photo
 Photos are optional. When a project has none, use a single full-width text cell with even 18px padding. Text-only cards are not limited to ~140 characters, but keep descriptions to one or two sentences so the newsletter stays scannable. Use "Project Leaders:" (plural) and comma-separate names when there is more than one leader. If a project has no named leader or timeline yet, drop both lines and show a single `<b>Committee:</b> UEA` line in their place (same style and 22px gap).
@@ -156,7 +155,7 @@ Photos are optional. When a project has none, use a single full-width text cell 
 <tr>
   <td style="padding:0 0 10px 0;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
-      style="border-collapse:collapse;background-color:#15AA43;">
+      style="border-collapse:collapse;background-color:#333333;border:1px solid #DDE2EA;">
       <tr>
         <td valign="middle" style="padding:18px;">
           <!-- same four lines as the photo card: title, description, Timeline, Project Leader(s) -->
@@ -174,18 +173,18 @@ Cards under "Current SLB Surveys" use the same left-hand content block (title, d
 <tr>
   <td style="padding:0 0 8px 0;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
-      style="border-collapse:collapse;background-color:#15AA43;">
+      style="border-collapse:collapse;background-color:#333333;border:1px solid #DDE2EA;">
       <tr>
         <td valign="middle" style="padding:18px;">
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:17px;
-                      font-weight:bold;color:#FFFFFF;text-decoration:underline;">Survey Title</div>
+                      font-weight:bold;color:#003399;text-decoration:underline;">Survey Title</div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;
-                      color:#FFFFFF;line-height:1.55;padding-top:6px;">One-line description.</div>
+                      color:#333333;line-height:1.55;padding-top:6px;">One-line description.</div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;
-                      color:#FFFFFF;padding-top:16px;"><b>Project Leader:</b> Name (COMMITTEE)</div>
+                      color:#333333;padding-top:16px;"><b>Project Leader:</b> Name (COMMITTEE)</div>
         </td>
         <td width="96" valign="middle" align="center" style="width:96px;padding:12px 14px 12px 0;">
-          <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background-color:#FFFFFF;">
+          <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background-color:#333333;">
             <tr><td style="padding:5px;">
               <img src="{{SURVEY_QR_URL}}" width="76" height="76" alt="QR code to the survey form"
                 style="display:block;border:0;width:76px;height:76px;" />
@@ -247,6 +246,8 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 - Every "Project Leader:" line ends with the leader's committee abbreviation in brackets, e.g. "Khadija Masood (UEA)". Committees: UEA (University and External Affairs), SAW (Student Advocacy and Welfare), IDI (Intercultural Engagement, Diversity and Inclusion), plus EXEC (Executive Committee). Join it to the name with `&nbsp;` so it never wraps onto its own line. Take it from the "Committee/Portfolio" column of the project form
 - Office hours table: co-chairs listed by full name; column headers and cells are centre-aligned (changed 2026-11-30)
 - Larger tile text for readability: titles 17px, descriptions 15px, Timeline/Project Leader 14px; email widened to 640px to make room (changed 2026-12-02)
+- Project tiles are white with a 1px #DDE2EA border, blue (#003399) underlined titles and #333333 text. The blue/green alternating tiles were removed after feedback (changed 2026-12-03). This overrides the older card colour notes below
+- Projects are grouped under committee headings in this order: UEA, SAW, IDI, then "Cabinet Officers" (Coco Zhang's two solo projects, Climate Education and Earth Week). Within a group, order by start date, then end date (ongoing ends last); projects with no dates go last and show "Status: Ongoing". There are no separate Completed/Ongoing sections, and photo tiles are no longer pulled to the top. A co-led project goes under its first-listed lead's committee (Storage Rooms is under SAW)
 - Clean white background, including the page behind the newsletter (no grey frame, no card border; changed 2026-11-30) — the tower watermark was tried and removed because it hurt readability
 - Logo centered at the top
 - Projects and surveys stack as full-width alternating blue/green cards, not side-by-side columns (changed 2026-09-25 — two narrow columns felt cramped)
