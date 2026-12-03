@@ -173,16 +173,21 @@ body {
   margin-top: 24px;
 }
 
-/* White tiles with a light border (blue/green alternation removed 2026-12-03) */
+/* White tiles separated by a thin divider, no box outline (2026-12-03) */
 .card {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 10px;
-  padding: 12px 12px 12px 18px;
+  padding: 16px 0;
   background-color: #FFFFFF;
-  border: 1px solid var(--border-grey);
+  border-bottom: 1px solid #E3E7EE;
   color: var(--body-text);
+}
+
+/* No divider under the last project of a committee group */
+.card:has(+ .section-heading),
+.card:last-of-type {
+  border-bottom: none;
 }
 
 .card-body {
@@ -221,7 +226,7 @@ body {
 
 /* Cards without a photo are plain full-width text with even padding */
 .card.no-photo {
-  padding: 18px;
+  padding: 16px 0;
 }
 
 .card.no-photo .card-body {

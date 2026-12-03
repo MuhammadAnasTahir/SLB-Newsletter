@@ -121,23 +121,23 @@ Both Mailchimp and Brevo accept raw HTML upload, which is the correct workflow. 
 
 ### Project card (completed + ongoing; alternating by index, photo on the right)
 Cards are full-width and stack vertically. No status/month label box.
-All cards are white with a light grey border.
+All cards are white; put `border-bottom:1px solid #E3E7EE;` on the outer `<td>` (omit for the last card of a group) and use `padding:16px 0` instead of a boxed layout.
 
 Photos: crop and export at 540×460 (2× the display size, so they stay sharp on phones), JPEG ~80% quality. Keep them under ~50 KB each. Name them `assets/photos/<project-slug>.jpg`. For the actual send, upload them to Mailchimp and use the hosted URL as `src`.
 
 ```html
 <tr>
-  <td style="padding:0 0 10px 0;">
+  <td style="padding:0;border-bottom:1px solid #E3E7EE;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
       style="border-collapse:collapse;background-color:#333333;border:1px solid #DDE2EA;">
       <tr>
-        <td width="276" valign="middle" style="width:276px;padding:18px 16px 18px 18px;">
+        <td width="306" valign="middle" style="width:306px;padding:16px 16px 16px 0;">
           <table role="presentation" cellpadding="0" cellspacing="0" bgcolor="#003399" style="border-collapse:collapse;background-color:#333333;border:1px solid #DDE2EA;"><tr><td bgcolor="#003399" style="background-color:#333333;border:1px solid #DDE2EA;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#003399;line-height:1.3;">Project Title</td></tr></table>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#333333;line-height:1.55;padding-top:6px;">One- or two-sentence description.</div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#333333;padding-top:16px;"><b>Timeline:</b> April 2026</div>
           <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#333333;padding-top:4px;"><b>Project Leader:</b> Name (COMMITTEE)</div>
         </td>
-        <td width="270" valign="middle" style="width:270px;padding:12px 12px 12px 0;">
+        <td width="270" valign="middle" style="width:270px;padding:16px 0;">
           <img src="{{PHOTO_URL}}" width="270" height="230" alt="Short description of the photo"
             style="display:block;border:0;width:270px;height:230px;" />
         </td>
@@ -153,7 +153,7 @@ Photos are optional. When a project has none, use a single full-width text cell 
 
 ```html
 <tr>
-  <td style="padding:0 0 10px 0;">
+  <td style="padding:0;border-bottom:1px solid #E3E7EE;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
       style="border-collapse:collapse;background-color:#333333;border:1px solid #DDE2EA;">
       <tr>
@@ -246,7 +246,7 @@ No Role column — the section heading already says "Co-Chair Office Hours". Col
 - Every "Project Leader:" line ends with the leader's committee abbreviation in brackets, e.g. "Khadija Masood (UEA)". Committees: UEA (University and External Affairs), SAW (Student Advocacy and Welfare), IDI (Intercultural Engagement, Diversity and Inclusion), plus EXEC (Executive Committee). Join it to the name with `&nbsp;` so it never wraps onto its own line. Take it from the "Committee/Portfolio" column of the project form
 - Office hours table: co-chairs listed by full name; column headers and cells are centre-aligned (changed 2026-11-30)
 - Larger tile text for readability: titles 17px, descriptions 15px, Timeline/Project Leader 14px; email widened to 640px to make room (changed 2026-12-02)
-- Project tiles are white with a 1px #DDE2EA border, blue (#003399) underlined titles and #333333 text. The blue/green alternating tiles were removed after feedback (changed 2026-12-03). This overrides the older card colour notes below
+- Project tiles are white with no box outline, separated by a thin 1px #E3E7EE divider (none under the last project of a group), text flush with the section heading, blue (#003399) underlined titles and #333333 text. The blue/green alternating tiles were removed after feedback (changed 2026-12-03). This overrides the older card colour notes below
 - Projects are grouped under committee headings in this order: UEA, SAW, IDI, then "Cabinet Officers" (Coco Zhang's two solo projects, Climate Education and Earth Week). Within a group, order by start date, then end date (ongoing ends last); projects with no dates go last and show "Status: Ongoing". There are no separate Completed/Ongoing sections, and photo tiles are no longer pulled to the top. A co-led project goes under its first-listed lead's committee (Storage Rooms is under SAW)
 - Clean white background, including the page behind the newsletter (no grey frame, no card border; changed 2026-11-30) — the tower watermark was tried and removed because it hurt readability
 - Logo centered at the top
