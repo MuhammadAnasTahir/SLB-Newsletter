@@ -369,6 +369,17 @@ body {
   color: var(--brand-blue);
 }
 
+/* "Click here to fill out the survey" line on survey cards */
+.survey-link {
+  font-size: 15px;
+  padding-top: 10px;
+}
+
+.survey-link a {
+  color: var(--brand-blue);
+  font-weight: bold;
+}
+
 /* Footer */
 .footer {
   text-align: center;
