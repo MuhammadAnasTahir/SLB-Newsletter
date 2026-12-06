@@ -89,7 +89,7 @@ Both Mailchimp and Brevo accept raw HTML upload, which is the correct workflow. 
 6. **Co-Chair Office Hours** — table with blue header row (Name / Hours / Where — no Role column, since the section heading already says "Co-Chair"), two rows for Ivana and Sean, location is "SLB Office (CCTE 3023)"
 7. **Two QR panels, side by side** — left: "SLB Feedback Platform" (green top border), right: "Office Hours Schedule" (blue top border). Each has a 140px branded QR code (SLB blue, SLB logo in the centre — made with `tools/make_branded_qr.py`) and the line "Scan the QR code or **click here** to access …", where "click here" links to the same page. These replaced the two big CTA buttons (removed 2026-11-29 because they looked heavy).
 8. **Committee Abbreviations** — a left-aligned "Committees" key (16px heading, 14px lines), one committee per line, directly under the board meeting box (moved from the bottom 2026-12-02) (a full table was too big) spelling out UEA, SAW and IDI, so readers understand the tags on "Project Leader:" lines (added 2026-11-30 from feedback). Keep it in step with any committee used on a card
-9. **Footer** — light grey background, SLB name and email address, plus a "Visit SLB Website" link to https://campus-life.dukekunshan.edu.cn/student-leader-board/home/
+9. **Footer** — light grey background, SLB name and email address, plus a "Visit the SLB Website" link to https://campus-life.dukekunshan.edu.cn/student-leader-board/home/
 
 ---
 
