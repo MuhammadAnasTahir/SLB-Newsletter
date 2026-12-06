@@ -31,6 +31,7 @@ If you change the design in `editable-source/`, the change must be manually re-a
 3. **To send each issue:** follow the 5-stage pipeline in `SLB_NEWSLETTER_CONTEXT.md` (collect form responses → fill `slb_newsletter_template.html` → review → send).
 4. **Make the send-ready file:** commit and push any new images, then run `python tools/make_email_version.py`. It creates `slb_newsletter_email.html`, where every image loads from this GitHub repo, and checks that all of them load.
 5. **Send through Mailchimp:** in a campaign choose **Code your own → Paste in code**, and paste the full contents of `slb_newsletter_email.html`. Use "Send a test email" first.
+5b. **Safest for a campus-wide send:** run `python tools/make_mailchimp_zip.py`. It creates `slb_newsletter_mailchimp.zip` (the HTML plus all pictures). In Mailchimp choose **Code your own → Import zip**. Mailchimp hosts the pictures itself, so they load no matter who sends the campaign and do not depend on GitHub.
 6. **Or send from Outlook (classic desktop app on Windows):** new email → **Insert → Attach File → Browse this PC**, pick `slb_newsletter_email.html`, then click the arrow next to **Insert** and choose **Insert as Text**. The newsletter becomes the email body exactly as designed. Send a test to yourself first.
 
 ## Brand reference
