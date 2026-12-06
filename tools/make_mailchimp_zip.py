@@ -1,4 +1,4 @@
-"""Build slb_newsletter_mailchimp.zip: the newsletter HTML plus every image it uses.
+"""Build slb_newsletter.zip: the newsletter HTML plus every image it uses.
 
 Usage (from the repo root, after the preview HTML is up to date):
     python tools/make_mailchimp_zip.py
@@ -15,7 +15,7 @@ import zipfile
 from pathlib import Path
 
 SRC = Path("slb_newsletter_preview.html")
-OUT = Path("slb_newsletter_mailchimp.zip")
+OUT = Path("slb_newsletter.zip")
 LOGO = Path("assets/slb_logo_email.png")
 
 
